@@ -1,0 +1,22 @@
+# ReGreet (GTK4) — instalado por tools/greetd-instalar.sh em /etc/greetd/regreet.toml
+
+[background]
+path = "/usr/local/share/greetd/wallpaper.png"
+fit = "Cover"
+
+[GTK]
+application_prefer_dark_theme = true
+theme_name = "adw-gtk3-dark"
+icon_theme_name = "Papirus-Dark"
+cursor_theme_name = "Bibata-Modern-Ice"
+font_name = "Google Sans 12"
+
+[commands]
+reboot = ["systemctl", "reboot"]
+poweroff = ["systemctl", "poweroff"]
+
+[appearance]
+greeting_msg = "shadowtec-giratina"
+
+[widget.clock]
+format = "%a %d/%m  %H:%M"
