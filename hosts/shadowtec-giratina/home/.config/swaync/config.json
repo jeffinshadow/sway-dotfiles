@@ -23,7 +23,7 @@
  "keyboard-shortcuts": true,
  "notification-grouping": false,
  "image-visibility": "when-available",
- "transition-time": 200,
+ "transition-time": 0,
  "hide-on-clear": false,
  "hide-on-action": true,
  "text-empty": "Sem notificações",
