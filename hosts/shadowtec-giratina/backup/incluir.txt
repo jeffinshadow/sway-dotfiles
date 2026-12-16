@@ -8,6 +8,5 @@
 ~/.ssh
 ~/.gnupg
 ~/.local/share/keyrings
-~/.local/share/easyeffects
 ~/.config
 /srv/docker

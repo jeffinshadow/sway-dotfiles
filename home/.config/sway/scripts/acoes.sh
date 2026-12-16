@@ -31,7 +31,7 @@ escolher_dispositivo() {   # $1 = sinks|sources
     lista=$(pactl -f json list "$tipo" | python3 -c '
 import json, sys
 for d in json.load(sys.stdin):
-    if d["name"].endswith(".monitor") or "easyeffects" in d["name"]: continue
+    if d["name"].endswith(".monitor"): continue
     print(d["name"] + "\t" + d.get("description", d["name"]))')
     [[ -n "$lista" ]] || { aviso "Áudio" "Nenhum dispositivo encontrado."; return; }
     nome=$(awk -F'\t' -v p="$padrao" '{printf "%s%s\t%s\n", ($1==p ? "󰄬  " : "    "), $2, $1}' <<<"$lista" \

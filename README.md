@@ -41,7 +41,7 @@ Rodar de novo é seguro.
 | Tema GTK3 | adw-gtk3-dark + paleta em `gtk-3.0/gtk.css` |
 | Tema GTK4 | libadwaita + paleta em `gtk-4.0/gtk.css` |
 | Tema Qt | qt6ct + Fusion + paleta `ShadowMateria.conf` |
-| Ícones / cursor | Papirus-Dark (pastas azuis) / Bibata Modern Ice |
+| Ícones / cursor | Papirus-Dark (pastas na cor da máquina: `pastas-cor.sh`) / Bibata Modern Ice |
 | Fontes | Google Sans (UI) / Google Sans Code (mono) |
 | Shell | zsh + starship + fastfetch |
 | Multiplexador | tmux (abre/reanexa a sessão `main` sozinho em todo SSH) |

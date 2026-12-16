@@ -156,8 +156,9 @@ if [[ ! -d "$HOSTDIR" ]]; then
 fi
 link "$HOSTDIR/sway.conf" "$HOME/.config/sway/config.d/90-host.conf"
 link "$HOSTDIR/ghostty"   "$HOME/.config/ghostty/host"
-link "$HOSTDIR/waybar.css" "$HOME/.config/waybar/host.css"
-# Módulos da waybar por máquina (opcional; sem o arquivo vale home/.config/waybar/padrao.jsonc)
+# Waybar geral: tamanhos e módulos da máquina (opcionais; quem tem waybar própria em hosts/<máquina>/home não usa)
+if [[ -f "$HOSTDIR/waybar.css" ]]; then link "$HOSTDIR/waybar.css" "$HOME/.config/waybar/host.css"
+else link "$DOT/hosts/default/waybar.css" "$HOME/.config/waybar/host.css"; fi
 if [[ -f "$HOSTDIR/waybar.jsonc" ]]; then link "$HOSTDIR/waybar.jsonc" "$HOME/.config/waybar/host.jsonc"
 else link "$DOT/hosts/default/waybar.jsonc" "$HOME/.config/waybar/host.jsonc"; fi
 # Tema da máquina (opcional): widgets, ícones, scripts e cores num endereço fixo
@@ -282,18 +283,6 @@ if systemctl --user show-environment &>/dev/null; then
         || warn "Não consegui habilitar gcr-ssh-agent.socket (gcr instalado?)."
 else
     warn "Sem sessão systemd --user: habilite depois com 'systemctl --user enable gcr-ssh-agent.socket'."
-fi
-
-# Pastas azuis no Papirus (mexe em /usr/share/icons → precisa de sudo)
-papirus_azul() {
-    [[ "$(readlink -f /usr/share/icons/Papirus-Dark/64x64/places/folder.svg 2>/dev/null)" == *folder-blue* ]]
-}
-if command -v papirus-folders &>/dev/null && ! papirus_azul; then
-    if sudo -n true 2>/dev/null || ! $YES; then
-        sudo papirus-folders -C blue --theme Papirus-Dark >/dev/null && ok "Papirus: pastas azuis."
-    else
-        warn "Rode depois: sudo papirus-folders -C blue --theme Papirus-Dark"
-    fi
 fi
 
 # zsh como shell padrão

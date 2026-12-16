@@ -34,8 +34,8 @@ nwg-clipman tesseract tesseract-data-por tesseract-data-eng imagemagick
 zsh zsh-autosuggestions zsh-syntax-highlighting zsh-history-substring-search
 zsh-completions starship fastfetch btop tmux fzf zoxide
 
-# Áudio, luz noturna e celular
-gammastep easyeffects kdeconnect
+# Luz noturna e celular
+gammastep kdeconnect
 # Controle remoto do modo TV e atalhos (teclado virtual do wlroots)
 wtype
 # Calculadora e emoji no rofi
