@@ -2,6 +2,8 @@
 Description=Backup da giratina no Google Drive (restic)
 StartLimitIntervalSec=4h
 StartLimitBurst=3
+# dispara a cada tentativa que falha; o backup-aviso.sh decide quando avisar
+OnFailure=backup-aviso.service
 
 [Service]
 Type=oneshot

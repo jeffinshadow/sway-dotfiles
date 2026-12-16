@@ -1,0 +1,6 @@
+[Unit]
+Description=Aviso na tela: o backup do Drive falhou
+
+[Service]
+Type=exec
+ExecStart=%h/.local/bin/backup-aviso
