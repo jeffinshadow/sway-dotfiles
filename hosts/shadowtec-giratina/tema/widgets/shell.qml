@@ -98,7 +98,7 @@ ShellRoot {
       anchors { top: true; bottom: true; left: true; right: true } exclusionMode: ExclusionMode.Ignore; color: "transparent"
       mask: Region {}
       WlrLayershell.namespace: "giratina-arte"; WlrLayershell.layer: WlrLayer.Bottom
-      Item { id: fundo; anchors.fill: parent; opacity: w.livre ? 1 : 0; Behavior on opacity { NumberAnimation { duration: 200; easing.type: Easing.OutCubic } }
+      Item { id: fundo; anchors.fill: parent; opacity: w.livre ? 1 : 0; Behavior on opacity { NumberAnimation { duration: Tema.transicao; easing.type: Easing.OutCubic } }
         Image { readonly property real k: Math.max(w.width / root.arte[0], w.height / root.arte[1]) // mesmo corte do "fill" do papel de parede
           visible: w.larga; x: (w.width - root.arte[0] * k) / 2 + root.logo[0] * k; y: (w.height - root.arte[1] * k) / 2 + root.logo[1] * k
           width: implicitWidth * k; height: implicitHeight * k; smooth: true; mipmap: k < 1; source: root.papel + "logo-recorte.png" }
@@ -119,7 +119,7 @@ ShellRoot {
       anchors { top: true; bottom: true; left: true; right: true } exclusionMode: ExclusionMode.Ignore; color: "transparent"
       mask: Region { item: larga ? null : tocar }
       WlrLayershell.namespace: "giratina-widgets"; WlrLayershell.layer: WlrLayer.Bottom
-      Item { id: cena; anchors.fill: parent; opacity: w.livre ? 1 : 0; Behavior on opacity { NumberAnimation { duration: 200; easing.type: Easing.OutCubic } }
+      Item { id: cena; anchors.fill: parent; opacity: w.livre ? 1 : 0; Behavior on opacity { NumberAnimation { duration: Tema.transicao; easing.type: Easing.OutCubic } }
 
         // ----- 32": ilha -----
         Vidro { visible: w.larga; width: 420; height: root.temGpu ? 154 : 116; anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: 24 }
