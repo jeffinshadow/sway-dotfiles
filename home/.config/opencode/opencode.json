@@ -844,6 +844,76 @@
       "action": "shell",
       "resource": "rtk wget * | *sh*",
       "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "find * -exec*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "rtk find * -exec*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "find * -ok*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "rtk find * -ok*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "find * -fprint*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "rtk find * -fprint*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "find * -fls*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "rtk find * -fls*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "rg *--pre*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "rtk rg *--pre*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git *--output*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "rtk git *--output*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git *--ext-diff*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "rtk git *--ext-diff*",
+      "effect": "deny"
     }
   ]
 }

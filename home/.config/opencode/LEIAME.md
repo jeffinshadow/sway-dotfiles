@@ -20,4 +20,6 @@ tudo — `git push` viraria `rtk git push` e escaparia do deny). Explicações f
   espelhados na forma `rtk ...` (2ª camada, caso o RTK um dia não leia esta config). NUNCA liberar `rtk *`
   (`rtk proxy <cmd>` roda qualquer coisa). websearch embutido negado (usa serviços pagos externos); `execute`
   (modo código do MCP) negado pra modelo pequeno.
-- A barreira real é o bubblewrap do `ia.sh` (sem docker.sock, sem ~/.ssh, sem D-Bus, sistema só leitura).
+- `find -exec/-ok/-fprint`, `rg --pre` e `git --output/--ext-diff` negados: rodariam ou gravariam por trás de um allow.
+- A barreira real é o bubblewrap do `ia.sh`: sistema só leitura, home vazia com uma lista do que entra, `.env`
+  bloqueado, ~/.dotfiles só leitura (editar: `IA_DOTFILES=1 ia`), sem docker.sock e sem D-Bus.
