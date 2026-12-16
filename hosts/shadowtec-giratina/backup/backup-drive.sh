@@ -21,6 +21,7 @@ esac
 
 log() { printf '%s %s\n' "$(date '+%F %T')" "$*"; }
 log "início"
+"$here/preparar.sh" || true
 paths=()
 while IFS= read -r p; do
   [[ -z "$p" || "$p" == \#* ]] && continue
@@ -29,6 +30,7 @@ done < "$here/incluir.txt"
 
 restic backup --one-file-system --exclude-caches \
   --exclude-file "$here/excluir.txt" --tag diario "${paths[@]}"
-restic forget --tag diario --keep-daily 7 --keep-weekly 4 --keep-monthly 6 --prune
+# --group-by host: sem isso, mudar o incluir.txt deixaria os antigos num grupo que nunca é limpo
+restic forget --group-by host --tag diario --keep-daily 7 --keep-weekly 4 --keep-monthly 6 --prune
 [[ "$(date +%u)" == 7 ]] && restic check --read-data-subset=5%
 log "fim: ok"

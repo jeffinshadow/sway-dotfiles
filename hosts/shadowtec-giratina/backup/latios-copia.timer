@@ -1,0 +1,9 @@
+[Unit]
+Description=Tenta copiar a latios de hora em hora (faz uma por dia)
+
+[Timer]
+OnStartupSec=10min
+OnUnitInactiveSec=1h
+
+[Install]
+WantedBy=timers.target

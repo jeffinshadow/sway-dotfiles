@@ -10,3 +10,13 @@
 ~/.local/share/keyrings
 ~/.config
 /srv/docker
+~/.claude
+~/prototipos
+~/.zsh_history
+~/.local/share/opencode
+~/.local/share/controle-tv
+~/.local/share/TelegramDesktop
+~/.local/share/Euro Truck Simulator 2
+~/.local/share/org.gnome.TextEditor
+~/.local/share/llm/chat-app
+~/.local/share/llm/agente-app

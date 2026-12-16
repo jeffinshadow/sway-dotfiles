@@ -17,3 +17,10 @@ __pycache__
 /home/shadow/.config/vesktop/Code Cache
 /home/shadow/.config/vesktop/GPUCache
 /home/shadow/.config/vesktop/Service Worker
+/home/shadow/.claude/.credentials.json
+/home/shadow/.claude/cache
+/home/shadow/.local/share/llm/*/*/Service Worker
+/home/shadow/.local/share/llm/*/*/Cache
+/home/shadow/.local/share/llm/*/*/Code Cache
+/home/shadow/.local/share/llm/*/*/GPUCache
+/home/shadow/backups/latios/.config/mozilla/firefox/*/storage

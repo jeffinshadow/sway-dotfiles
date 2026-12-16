@@ -1,0 +1,10 @@
+[Unit]
+Description=Cópia da latios para ~/backups/latios
+
+[Service]
+Type=oneshot
+ExecStart=%h/.dotfiles/hosts/shadowtec-giratina/backup/latios-copia.sh
+Nice=10
+IOSchedulingClass=idle
+StandardOutput=append:%h/backups/latios-copia.log
+StandardError=append:%h/backups/latios-copia.log
