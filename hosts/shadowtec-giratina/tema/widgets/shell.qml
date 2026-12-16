@@ -88,6 +88,18 @@ ShellRoot {
     Num { anchors.baseline: rn.baseline; text: re.valor; font.pixelSize: 18 } Tx { anchors.baseline: rn.baseline; text: "%"; font.pixelSize: 14; color: Tema.texto3; leftPadding: -6 }
     Tx { anchors.baseline: rn.baseline; visible: text !== ""; text: re.extra; font.pixelSize: 14; color: Tema.texto3 } }
 
+  // Com janela aberta o papel de parede aparece desfocado: imagem pronta (Tema.desfoque), a GPU não desfoca nada.
+  // A camada fica sempre de pé e só a imagem liga e desliga, pra troca ser imediata.
+  Variants { model: Quickshell.screens
+    PanelWindow { id: pd; required property var modelData; screen: modelData
+      readonly property string arq: (root.temRetrato && modelData.width < modelData.height ? Tema.desfoqueRetrato : Tema.desfoque) ?? ""
+      visible: arq !== ""
+      anchors { top: true; bottom: true; left: true; right: true } exclusionMode: ExclusionMode.Ignore; color: "transparent"
+      mask: Region {}
+      WlrLayershell.namespace: "giratina-fundo"; WlrLayershell.layer: WlrLayer.Bottom
+      Image { anchors.fill: parent; fillMode: Image.PreserveAspectCrop; smooth: true; source: pd.arq ? root.papel + pd.arq : ""
+        visible: root.janelas(pd.modelData) > 0 && !root.jogo } } }
+
   // Arte (logo do 32", dia e Giratina do monitor em pé) numa camada sem vidro: o blur do SwayFX pega também
   // a borda semitransparente das imagens e desenhava um contorno cinza em volta da Giratina.
   Variants { model: Quickshell.screens
