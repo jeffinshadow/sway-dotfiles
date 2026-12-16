@@ -36,6 +36,9 @@ if [[ "$arg" == estado ]]; then
         luz)      tf pgrep -x gammastep ;;
         freesync) "$s/freesync.sh" DP-1 estado ;;
         jbl)      tf sh -c "bluetoothctl info $JBL | grep -q 'Connected: yes'" ;;
+        wifi)     tf sh -c "nmcli -t radio wifi | grep -q enabled" ;;
+        bluetooth) tf sh -c "bluetoothctl show | grep -q 'Powered: yes'" ;;
+        espelhar) tf pgrep -x wl-mirror ;;
         chat)     tf sh -c "curl -sf -m 0.3 http://127.0.0.1:8080/health" ;;
     esac
     exit 0
@@ -51,6 +54,9 @@ case "$item" in
     freesync) liga && a=on || a=off; "$s/freesync.sh" DP-1 "$a" ;;
     jbl)      if liga; then bluetoothctl connect "$JBL"; else bluetoothctl disconnect "$JBL"; fi >/dev/null ;;
     chat)     if liga; then fecha; setsid -f "$llm" abrir; else "$llm" parar; fi ;;
+    wifi)     liga && a=on || a=off; nmcli radio wifi "$a" ;;
+    bluetooth) liga && a=on || a=off; [[ $a == on ]] && rfkill unblock bluetooth; bluetoothctl power "$a" >/dev/null ;;
+    espelhar) fecha; liga && a=espelhar || a=estender; setsid -f "$s/monitor.sh" "$a" >/dev/null 2>&1 ;;
     agente)   fecha; cd "$HOME/Claudio" && setsid -f "$HOME/.dotfiles/apps/llm/ia.sh" >/dev/null 2>&1 ;;
     captura)  fecha; sleep 0.3; "$s/screenshot.sh" area ;;
     mic)
@@ -66,6 +72,11 @@ case "$item" in
             wpctl set-volume @DEFAULT_AUDIO_SINK@ "${arg%.*}%"
         fi ;;
     brilho)
+        if compgen -G "/sys/class/backlight/*" >/dev/null && command -v brightnessctl >/dev/null; then   # notebook: tela interna
+            if [[ -z "$arg" ]]; then printf '%s' "$(brightnessctl -m | cut -d, -f4 | tr -d %)"
+            else brightnessctl -q set "${arg%.*}%"; fi
+            exit 0
+        fi
         if [[ -z "$arg" ]]; then         # sem quebra de linha: o slider do SwayNC não lê "50\n"
             if [[ ! -s "$run/brilho" && -s "$run/ddc-buses" ]]; then   # 1ª vez: lê o 32" e guarda
                 ddcutil --bus "$(tail -1 "$run/ddc-buses")" --brief getvcp 10 2>/dev/null \

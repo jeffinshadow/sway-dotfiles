@@ -1,0 +1,152 @@
+// Barra da latios (sem caixinhas). Substitui home/.config/waybar/config.jsonc só nesta máquina.
+// Wi-Fi e Bluetooth ficam na bandeja; brilho, nas teclas e no painel.
+{
+ "layer": "top",
+ "position": "top",
+ "height": 64,
+ "spacing": 0,
+ "modules-left": [
+  "image#logo",
+  "sway/workspaces",
+  "custom/rec",
+  "sway/mode",
+  "sway/scratchpad"
+ ],
+ "modules-right": [
+  "tray",
+  "custom/sistema",
+  "custom/vpn",
+  "wireplumber",
+  "battery",
+  "custom/docker",
+  "custom/cafeina",
+  "custom/sino",
+  "clock#data",
+  "clock",
+  "custom/energia"
+ ],
+ "image#logo": {
+  "path": "/home/shadow/.config/waybar/shadowtec.svg",
+  "size": 32,
+  "on-click": "~/.config/shadow-tema/scripts/menu.sh",
+  "on-click-right": "~/.config/sway/scripts/keybinds.sh",
+  "tooltip": false
+ },
+ "sway/workspaces": {
+  "format": " ",
+  "disable-scroll": false,
+  "persistent-workspaces": {
+   "1": [
+    "eDP-1"
+   ],
+   "2": [
+    "eDP-1"
+   ],
+   "3": [
+    "eDP-1"
+   ]
+  }
+ },
+ "custom/rec": {
+  "exec": "~/.config/waybar/scripts/rec.sh",
+  "return-type": "json",
+  "interval": 1,
+  "signal": 9,
+  "on-click": "~/.config/sway/scripts/record.sh"
+ },
+ "custom/sistema": {
+  "exec": "~/.config/shadow-tema/scripts/so-problema.sh ~/.config/waybar/scripts/sistema.sh",
+  "return-type": "json",
+  "interval": 10,
+  "on-click": "ghostty -e btop"
+ },
+ "wireplumber": {
+  "format": "<span size='111%'>{icon}</span>  {volume}%",
+  "format-muted": "<span size='111%'>󰝟</span>  Mudo",
+  "format-icons": [
+   "󰕿",
+   "󰖀",
+   "󰕾"
+  ],
+  "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+  "scroll-step": 5,
+  "tooltip": false
+ },
+ "custom/docker": {
+  "exec": "~/.config/shadow-tema/scripts/docker.sh",
+  "return-type": "json",
+  "interval": 10,
+  "on-click": "ghostty -e docker stats",
+  "on-click-right": "~/.config/sway/scripts/homolog.sh"
+ },
+ "custom/cafeina": {
+  "exec": "~/.config/sway/scripts/painel.sh cafeina waybar",
+  "return-type": "json",
+  "interval": 30,
+  "signal": 11,
+  "on-click": "~/.config/sway/scripts/painel.sh cafeina alternar"
+ },
+ "custom/sino": {
+  "exec": "~/.config/shadow-tema/scripts/sino.sh",
+  "return-type": "json",
+  "on-click": "swaync-client -t -sw",
+  "on-click-right": "~/.config/sway/scripts/dnd.sh"
+ },
+ "tray": {
+  "icon-size": 20,
+  "spacing": 16
+ },
+ "clock#data": {
+  "format": "{:L%a %d/%m}",
+  "locale": "pt_BR.UTF-8",
+  "tooltip-format": "<tt>{calendar}</tt>",
+  "calendar": {
+   "mode": "month",
+   "format": {
+    "months": "<b>{}</b>",
+    "today": "<span color='#8AB8F0'><b><u>{}</u></b></span>"
+   }
+  }
+ },
+ "clock": {
+  "format": "{:%H:%M}",
+  "tooltip": false
+ },
+ "custom/energia": {
+  "format": "󰐥",
+  "tooltip": false,
+  "on-click": "~/.config/sway/scripts/powermenu.sh"
+ },
+ "sway/mode": {
+  "format": "{}",
+  "tooltip": false
+ },
+ "sway/scratchpad": {
+  "format": "󰖲  {count}",
+  "show-empty": false,
+  "tooltip-format": "{app}: {title}"
+ },
+ "custom/vpn": {
+  "exec": "~/.config/waybar/scripts/vpn.sh",
+  "return-type": "json",
+  "interval": 5,
+  "on-click": "nm-connection-editor"
+ },
+ "battery": {
+  "states": {
+   "warning": 25,
+   "critical": 12
+  },
+  "format": "<span size='111%'>{icon}</span>  {capacity}%",
+  "format-charging": "<span size='111%'>󰂄</span>  {capacity}%",
+  "format-plugged": "<span size='111%'>󰚥</span>  {capacity}%",
+  "format-icons": [
+   "󰁺",
+   "󰁼",
+   "󰁾",
+   "󰂀",
+   "󰁹"
+  ],
+  "tooltip-format": "{timeTo}\n{power:.1f} W"
+ }
+}

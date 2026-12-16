@@ -55,7 +55,7 @@ if $DO_PACKAGES; then
     log "Instalando pacotes oficiais..."
     mapfile -t PKGS < <(pkglist "$DOT/packages/pacman.txt")
     # Máquina com SwayFX: ele entra no lugar do sway (os dois conflitam)
-    if pkglist "$DOT/hosts/$HOST/packages.txt" 2>/dev/null | grep -qx swayfx; then
+    if { cat "$DOT/hosts/$HOST/"{packages,aur}.txt 2>/dev/null || true; } | pkglist - | grep -qx swayfx; then
         mapfile -t PKGS < <(printf '%s\n' "${PKGS[@]}" | grep -vx sway)
     fi
     # Extras da máquina (hosts/<hostname>/packages.txt), se houver
@@ -66,6 +66,15 @@ if $DO_PACKAGES; then
     if command -v paru &>/dev/null; then
         log "Instalando pacotes do AUR..."
         mapfile -t AUR < <(pkglist "$DOT/packages/aur.txt")
+        # AUR só da máquina (hosts/<hostname>/aur.txt), se houver
+        if [[ -f "$DOT/hosts/$HOST/aur.txt" ]]; then
+            mapfile -t -O "${#AUR[@]}" AUR < <(pkglist "$DOT/hosts/$HOST/aur.txt")
+        fi
+        # O swayfx conflita com o sway, e com --noconfirm a troca é recusada: fica pra rodada sem --yes
+        if $YES && pacman -Qq sway 2>/dev/null | grep -qx sway && printf '%s\n' "${AUR[@]}" | grep -qx swayfx; then
+            mapfile -t AUR < <(printf '%s\n' "${AUR[@]}" | grep -vx swayfx)
+            warn "SwayFX: rode depois 'paru -S swayfx' e confirme a remoção do sway."
+        fi
         paru -S --needed "${NOCONFIRM[@]}" "${AUR[@]}"
     else
         warn "paru não encontrado — pule ou instale à mão: $(pkglist "$DOT/packages/aur.txt" | xargs)"

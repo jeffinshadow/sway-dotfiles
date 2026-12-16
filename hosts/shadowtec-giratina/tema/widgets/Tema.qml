@@ -1,6 +1,6 @@
 pragma Singleton
 import QtQuick
-QtObject { // cor por máquina: só este arquivo muda na latios
+QtObject { // cor por máquina: este arquivo é próprio de cada uma
   readonly property color p: "#D63B4D"
   readonly property color claro: "#FF8F97"
   readonly property color sobre: "#FFFFFF"

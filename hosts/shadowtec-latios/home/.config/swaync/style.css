@@ -1,0 +1,47 @@
+/* Painel e notificações — Expressivo, 420 px. Ícones em SVG (icones/): cor e centro por estado. */
+:root { --cc-bg: rgba(14,14,18,.80); --noti-bg: 24,26,32; --noti-bg-alpha: .86; --noti-bg-darker: rgba(255,255,255,.085); --noti-bg-hover: rgba(255,255,255,.13); --noti-bg-focus: rgba(255,255,255,.13);
+  --noti-close-bg: rgba(255,255,255,.14); --noti-close-bg-hover: #183A61; --noti-border-color: rgba(255,255,255,.16); --text-color: #F0EDEE; --text-color-disabled: #B4B2B5; --bg-selected: #5294E2;
+  --border-radius: 20px; --notification-icon-size: 44px; --font-size-body: 14px; --font-size-summary: 16px; --mpris-album-art-overlay: transparent; --mpris-album-art-icon-size: 0px;
+  --p: #5294E2; --on: #5294E2; --onon: #0B0D10; --t: #183A61; --ont: #D6E6FA; --pl: #8AB8F0; --sl: #5294E2; --tr: rgba(138,184,240,.17); --in: rgba(255,255,255,.085); }
+* { font-family: "Google Sans", "Symbols Nerd Font"; }
+.control-center { background: var(--cc-bg); border: 1px solid rgba(255,255,255,.10); border-radius: 20px; padding: 19px; box-shadow: none; }
+.widget { margin: 0; padding: 0; }
+.widget-label { margin: 0 0 0 -6px; border-radius: 0; } .widget-label label { margin: 0; padding: 0 0 0 10px; border-radius: 0; font-size: 24px; font-weight: 700; background: none; min-height: 40px; }
+.widget-buttons-grid { background: none; padding: 0; } .widget-buttons-grid flowbox, .widget-buttons-grid flowboxchild { padding: 0; margin: 0; background: none; }
+.widget-buttons-grid flowboxchild > button { box-shadow: none; border: none; background-repeat: no-repeat; transition: border-radius 200ms ease, background-color 200ms ease; }
+.acoes { margin: -40px -4px 14px 336px; }
+.botoes flowboxchild > button label, .acoes flowboxchild > button label { margin: 0; }
+.acoes flowboxchild > button label { padding: 0; }
+.acoes flowboxchild > button { min-width: 40px; min-height: 40px; padding: 0; margin: 0 4px; border-radius: 20px; background-color: var(--in); background-size: 20px 20px; background-position: center; }
+.acoes flowboxchild:nth-child(1) > button { background-image: url("../shadow-tema/icones/corte-off.svg"); }
+.botoes { margin: 0 -4px 14px -4px; }
+.botoes flowboxchild > button { min-width: 146px; min-height: 64px; padding: 0 18px; margin: 4px; border-radius: 32px; background-color: var(--in); color: #F0EDEE; background-size: 23px 23px; background-position: 18px center; }
+.botoes flowboxchild > button label { font-size: 16px; font-weight: 500; }
+.botoes flowboxchild > button:hover, .acoes flowboxchild > button:hover { background-color: rgba(255,255,255,.14); }
+.botoes flowboxchild > button.toggle:checked { background-color: var(--on); color: var(--onon); border-radius: 16px; } .botoes flowboxchild > button.toggle:checked:hover { background-color: #6BA4E8; }
+.botoes flowboxchild:nth-child(1) > button { background-image: url("../shadow-tema/icones/wifi-off.svg"); } .botoes flowboxchild:nth-child(1) > button.toggle:checked { background-image: url("../shadow-tema/icones/wifi-on.svg"); } .botoes flowboxchild:nth-child(1) > button label { padding: 0 70px 0 36px; }
+.botoes flowboxchild:nth-child(2) > button { background-image: url("../shadow-tema/icones/bluetooth-off.svg"); } .botoes flowboxchild:nth-child(2) > button.toggle:checked { background-image: url("../shadow-tema/icones/bluetooth-on.svg"); } .botoes flowboxchild:nth-child(2) > button label { padding: 0 37px 0 36px; }
+.botoes flowboxchild:nth-child(3) > button { background-image: url("../shadow-tema/icones/cafeina-off.svg"); } .botoes flowboxchild:nth-child(3) > button.toggle:checked { background-image: url("../shadow-tema/icones/cafeina-on.svg"); } .botoes flowboxchild:nth-child(3) > button label { padding: 0 53px 0 36px; }
+.botoes flowboxchild:nth-child(4) > button { background-image: url("../shadow-tema/icones/luz-off.svg"); } .botoes flowboxchild:nth-child(4) > button.toggle:checked { background-image: url("../shadow-tema/icones/luz-on.svg"); } .botoes flowboxchild:nth-child(4) > button label { padding: 0 22px 0 36px; }
+.botoes flowboxchild:nth-child(5) > button { background-image: url("../shadow-tema/icones/perturbe-off.svg"); } .botoes flowboxchild:nth-child(5) > button.toggle:checked { background-image: url("../shadow-tema/icones/perturbe-on.svg"); } .botoes flowboxchild:nth-child(5) > button label { padding: 0 10px 0 36px; }
+.botoes flowboxchild:nth-child(6) > button { background-image: url("../shadow-tema/icones/espelhar-off.svg"); } .botoes flowboxchild:nth-child(6) > button.toggle:checked { background-image: url("../shadow-tema/icones/espelhar-on.svg"); } .botoes flowboxchild:nth-child(6) > button label { padding: 0 45px 0 36px; }
+.widget-slider { background: none; border: none; padding: 0 4px; margin: 0 0 8px 0; } .widget-slider > label { font-size: 20px; min-width: 24px; color: var(--pl); margin-right: 12px; }
+.widget-slider scale { padding: 0; margin: 0; min-height: 36px; } .widget-slider trough { min-height: 24px; border: none; border-radius: 12px; background: var(--tr); }
+.widget-slider highlight { min-height: 24px; border: none; border-radius: 12px 3px 3px 12px; background: var(--sl); }
+.widget-slider slider { min-width: 4px; min-height: 36px; margin: -6px 0; border: none; border-radius: 2px; background: #F0EDEE; box-shadow: 0 0 0 5px #16161A; outline: none; }
+.widget-mpris { background: none; padding: 0; margin: 10px 0 2px 0; } .widget-mpris .widget-mpris-player { margin: 0; padding: 0; min-height: 208px; border-radius: 16px; box-shadow: none; background: var(--t); }
+.mpris-background { filter: none; } .mpris-overlay { padding: 16px; background: linear-gradient(transparent 22%, rgba(12,13,14,.72) 52%, rgba(12,13,14,.95) 78%); }
+.widget-mpris .mpris-overlay > box:first-child { margin-top: 74px; } .widget-mpris-title { font-size: 18px; font-weight: 500; } .widget-mpris-subtitle { font-size: 14px; color: #C6C4C6; }
+.widget-mpris button { min-height: 44px; min-width: 60px; padding: 0; margin: 0 2px; box-shadow: none; border: none; background: var(--t); color: var(--ont); border-radius: 6px; } .widget-mpris button:hover { background: #214B7C; }
+.widget-mpris button:first-child { border-radius: 22px 6px 6px 22px; } .widget-mpris button:last-child { border-radius: 6px 22px 22px 6px; }
+.widget-mpris button:nth-child(2):nth-last-child(2), .widget-mpris button:nth-child(3):nth-last-child(3) { min-width: 200px; background: var(--p); color: #0B0D10; border-radius: 12px; }
+.widget-mpris button:nth-child(3):nth-last-child(3) { min-width: 84px; } .widget-mpris button:disabled { opacity: .45; }
+.widget-title { margin: 14px 4px 8px 4px; } .widget-title > label { font-size: 18px; font-weight: 500; } .widget-title > button { background: none; border: none; box-shadow: none; color: var(--pl); font-size: 14px; font-weight: 500; padding: 6px 0 6px 16px; }
+.control-center .notification-row .notification-background { padding: 0 0 8px 0; } .control-center .notification { background: var(--in); border: none; border-radius: 16px; box-shadow: none; }
+.control-center-list-placeholder { opacity: 1; color: #B4B2B5; font-size: 15px; padding: 12px 0; } .control-center-list-placeholder image, .control-center-list-placeholder picture, .notifications-placeholder image { -gtk-icon-size: 1px; min-width: 0; min-height: 0; margin: -84px 0 0 0; opacity: 0; }
+.notification { border: 1px solid rgba(255,255,255,.16); border-radius: 20px; box-shadow: none; } .notification-content { padding: 12px 14px; } .notification .summary { font-weight: 500; } .notification .body { color: #C6C4C6; } .notification .time { font-size: 1px; opacity: 0; } /* o SwayNC só escreve "Now" em inglês */
+.notification.critical { border: 1px solid #F28B82; } .notification.critical .summary { color: #F7B3AC; }
+.notification-action { min-height: 36px; margin: 0 2px 10px 2px; border: none; background: var(--t); color: var(--ont); font-size: 14px; font-weight: 500; border-radius: 6px; } .notification-action:hover { background: #214B7C; }
+.notification-action:first-child { margin-left: 14px; background: var(--p); color: #0B0D10; border-radius: 18px 6px 6px 18px; } .notification-action:last-child { margin-right: 14px; border-radius: 6px 18px 18px 6px; } .notification-action:only-child { border-radius: 18px; }
+.floating-notifications .notification-row .notification-background { padding: 0 24px 12px 24px; }
+.notification-row, .notification-row:focus, .notification-row:hover, .notification-group, .notification-group:focus, .control-center-list { background: none; outline: none; box-shadow: none; }

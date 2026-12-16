@@ -7,6 +7,6 @@ docker ps -a --format '{{.Label "com.docker.compose.project"}}|{{.Names}}|{{.Sta
   | group_by(.p) | map(select(any(.e=="running"))) | add // []
   | if length==0 then empty else
       ([.[]|select(.e=="running")]|length) as $on |
-      {text:"<span size=\"15pt\">󰡨</span>  \($on)/\(length)",
+      {text:"<span size=\"111%\">󰡨</span>  \($on)/\(length)",
        class:(if $on<length or any(.s|test("unhealthy|Restarting")) then "aviso" else "normal" end),
        tooltip:([.[]|(if .e=="running" then "●  " else "○  " end)+.n+"   "+.s]|join("\n"))} end'

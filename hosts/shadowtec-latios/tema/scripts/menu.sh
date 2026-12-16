@@ -1,0 +1,1 @@
+../../../shadowtec-giratina/tema/scripts/menu.sh

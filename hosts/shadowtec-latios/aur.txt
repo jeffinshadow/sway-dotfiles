@@ -1,0 +1,3 @@
+# AUR só da latios (Arch puro; na giratina o swayfx vem do repositório do CachyOS)
+# Entra no lugar do sway: o paru pergunta se pode remover o sway, responder s
+swayfx

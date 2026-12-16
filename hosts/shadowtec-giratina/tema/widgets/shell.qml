@@ -16,6 +16,13 @@ ShellRoot {
   readonly property bool algumLivre: Quickshell.screens.some(s => janelas(s) === 0)
   readonly property var player: Mpris.players.values.find(p => p.isPlaying) ?? Mpris.players.values[0] ?? null
 
+  // Por máquina (widgets/maquina.env): arte e posição da logo nela; layout em pé só onde há arte pra ele
+  readonly property var arte: (Quickshell.env("W_ARTE") ?? "2560 1440").split(" ").map(Number)
+  readonly property var logo: (Quickshell.env("W_LOGO") ?? "0 0").split(" ").map(Number)
+  readonly property int passo: Number(Quickshell.env("W_PASSO") ?? 2000)
+  readonly property bool temRetrato: Quickshell.env("W_RETRATO") === "1"
+  readonly property bool temGpu: !!(Quickshell.env("W_GPU") || Quickshell.env("W_RC6"))
+
   component Ic: Text { font.family: "Symbols Nerd Font"; font.pixelSize: 18; color: Tema.claro }
   component Tx: Text { font.family: "Google Sans"; font.pixelSize: 16; color: Tema.texto }
   component Num: Text { font.family: "Google Sans Display"; font.pixelSize: 20; font.weight: Font.Bold; color: Tema.texto }
@@ -32,24 +39,30 @@ ShellRoot {
   property real disco: 0
   property real jogos: -1
   property var ant: [0, 0]
+  property var antRc6: [0, 0]
   component Arq: FileView { blockLoading: true; printErrors: false }
   Arq { id: fStat; path: "/proc/stat" }
   Arq { id: fMem; path: "/proc/meminfo" }
   Arq { id: fGpu; path: Quickshell.env("W_GPU") ?? "" }
+  Arq { id: fRc6; path: Quickshell.env("W_RC6") ?? "" }
   Arq { id: fTc; path: Quickshell.env("W_CPU_T") ?? "" }
   Arq { id: fTg; path: Quickshell.env("W_GPU_T") ?? "" }
   Process { id: existeJogo; command: ["test", "-e", Quickshell.env("W_JOGO")]; onExited: c => root.jogo = c === 0 }
   Timer { interval: 4000; running: true; repeat: true; triggeredOnStart: true; onTriggered: existeJogo.running = true }
-  Timer { interval: 2000; repeat: true; triggeredOnStart: true; running: root.algumLivre && !root.jogo
+  Timer { interval: root.passo; repeat: true; triggeredOnStart: true; running: root.algumLivre && !root.jogo
     onTriggered: {
-      for (const f of [fStat, fMem, fGpu, fTc, fTg]) f.reload()
+      for (const f of [fStat, fMem, fGpu, fRc6, fTc, fTg]) f.reload()
       const v = fStat.text().split("\n")[0].trim().split(/\s+/).slice(1, 9).map(Number), t = v.reduce((a, b) => a + b), i = v[3] + v[4]
       const u = root.ant[0] && t > root.ant[0] ? 100 * (1 - (i - root.ant[1]) / (t - root.ant[0])) : 0
       root.ant = [t, i]
-      root.hCpu = root.hCpu.slice(1).concat([Math.max(0, u)]); root.hGpu = root.hGpu.slice(1).concat([Number(fGpu.text()) || 0])
+      root.hCpu = root.hCpu.slice(1).concat([Math.max(0, u)]); root.hGpu = root.hGpu.slice(1).concat([fRc6.path != "" ? root.usoRc6() : Number(fGpu.text()) || 0])
       root.tCpu = Number(fTc.text()) / 1000; root.tGpu = Number(fTg.text()) / 1000
       const m = k => Number(fMem.text().match(new RegExp(k + ":\\s+(\\d+)"))[1]); root.mem = 1 - m("MemAvailable") / m("MemTotal")
     } }
+  function usoRc6() { // Intel: o que não foi repouso foi uso
+    const a = Date.now(), r = Number(fRc6.text()), [a0, r0] = root.antRc6
+    if (!(r > 0) || r < r0) return root.hGpu[29]; root.antRc6 = [a, r]   // leitura falhou: repete o último
+    return a0 ? Math.max(0, Math.min(100, 100 * (1 - (r - r0) / (a - a0)))) : 0 }
   Process { id: df; command: ["df", "--output=pcent", "/"].concat(Quickshell.env("W_JOGOS") ? [Quickshell.env("W_JOGOS")] : [])
     stdout: StdioCollector { onStreamFinished: { const l = text.trim().split("\n").slice(1).map(x => parseInt(x) / 100); root.disco = l[0]; root.jogos = l.length > 1 ? l[1] : -1 } } }
   Timer { interval: 60000; repeat: true; triggeredOnStart: true; running: root.algumLivre && !root.jogo; onTriggered: df.running = true }
@@ -66,7 +79,7 @@ ShellRoot {
     Grafico { x: 104; dados: li.dados; anchors.verticalCenter: parent.verticalCenter }
     Num { id: nu; anchors { right: pc.left; baseline: no.baseline } text: Math.round(li.dados[li.dados.length - 1]) }
     Tx { id: pc; anchors { right: parent.right; rightMargin: 54; baseline: no.baseline } text: "%"; font.pixelSize: 14; color: Tema.texto3; leftPadding: 1 }
-    Tx { anchors { right: parent.right; baseline: no.baseline } text: li.grau + " °C"; font.pixelSize: 14; color: Tema.texto3 } }
+    Tx { anchors { right: parent.right; baseline: no.baseline } visible: li.grau > 0; text: li.grau + " °C"; font.pixelSize: 14; color: Tema.texto3 } }
   component Medidor: Item { id: me; property string nome; property real frac; property int cheio: 101; height: 33
     Tx { text: me.nome; font.pixelSize: 14 } Tx { anchors.right: parent.right; text: Math.round(me.frac * 100) + "%"; font.pixelSize: 14; color: me.frac * 100 >= me.cheio ? "#F2DA66" : Tema.texto3 }
     Rectangle { y: 25; width: parent.width; height: 6; radius: 3; color: Tema.trilho; Rectangle { height: 6; radius: 3; width: Math.max(6, parent.width * me.frac); color: me.frac * 100 >= me.cheio ? "#F2DA66" : Tema.p } } }
@@ -79,26 +92,28 @@ ShellRoot {
   // a borda semitransparente das imagens e desenhava um contorno cinza em volta da Giratina.
   Variants { model: Quickshell.screens
     PanelWindow { id: w; required property var modelData; screen: modelData
-      readonly property bool larga: modelData.width >= modelData.height
+      readonly property bool larga: !root.temRetrato || modelData.width >= modelData.height
       readonly property bool livre: root.janelas(modelData) === 0 && !root.jogo
       visible: livre || fundo.opacity > 0
       anchors { top: true; bottom: true; left: true; right: true } exclusionMode: ExclusionMode.Ignore; color: "transparent"
       mask: Region {}
       WlrLayershell.namespace: "giratina-arte"; WlrLayershell.layer: WlrLayer.Bottom
       Item { id: fundo; anchors.fill: parent; opacity: w.livre ? 1 : 0; Behavior on opacity { NumberAnimation { duration: 200; easing.type: Easing.OutCubic } }
-        Image { visible: w.larga; x: 340 * w.width / 2560; y: 570 * w.height / 1440; source: root.papel + "logo-recorte.png" }
+        Image { readonly property real k: Math.max(w.width / root.arte[0], w.height / root.arte[1]) // mesmo corte do "fill" do papel de parede
+          visible: w.larga; x: (w.width - root.arte[0] * k) / 2 + root.logo[0] * k; y: (w.height - root.arte[1] * k) / 2 + root.logo[1] * k
+          width: implicitWidth * k; height: implicitHeight * k; smooth: true; mipmap: k < 1; source: root.papel + "logo-recorte.png" }
         Item { visible: !w.larga; anchors.fill: parent
           Tx { anchors.horizontalCenter: parent.horizontalCenter; y: 176; font { pixelSize: 28; weight: Font.Medium } color: Tema.texto2; text: relogio.date.toLocaleString(Qt.locale("pt_BR"), "dddd · MMMM") }
           Text { id: dia; visible: false; layer.enabled: true; width: w.width; height: 900; y: 60; horizontalAlignment: Text.AlignHCenter; text: relogio.date.getDate(); font { family: "Google Sans Display"; weight: Font.Bold; pixelSize: 760; letterSpacing: -34 } rightPadding: 0; color: "white"; renderType: Text.CurveRendering }
           Rectangle { id: degrade; visible: false; layer.enabled: true; width: w.width; height: 900
             gradient: Gradient { GradientStop { position: .22; color: "#D23A4C" } GradientStop { position: .50; color: "#86283A" } GradientStop { position: .68; color: "#8C4A1822" } GradientStop { position: .80; color: "#004A1822" } } }
           MultiEffect { x: 0; y: dia.y; width: w.width; height: 900; source: degrade; maskEnabled: true; maskSource: dia; maskThresholdMin: .5; maskSpreadAtMin: 1 }
-          Image { anchors.fill: parent; source: root.papel + "giratina-retrato-recorte.png" }
+          Image { anchors.fill: parent; source: root.temRetrato ? root.papel + "giratina-retrato-recorte.png" : "" }
         } } } }
 
   Variants { model: Quickshell.screens
     PanelWindow { id: w; required property var modelData; screen: modelData
-      readonly property bool larga: modelData.width >= modelData.height
+      readonly property bool larga: !root.temRetrato || modelData.width >= modelData.height
       readonly property bool livre: root.janelas(modelData) === 0 && !root.jogo
       visible: livre || cena.opacity > 0
       anchors { top: true; bottom: true; left: true; right: true } exclusionMode: ExclusionMode.Ignore; color: "transparent"
@@ -107,10 +122,10 @@ ShellRoot {
       Item { id: cena; anchors.fill: parent; opacity: w.livre ? 1 : 0; Behavior on opacity { NumberAnimation { duration: 200; easing.type: Easing.OutCubic } }
 
         // ----- 32": ilha -----
-        Vidro { visible: w.larga; width: 420; height: 154; anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: 24 }
+        Vidro { visible: w.larga; width: 420; height: root.temGpu ? 154 : 116; anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: 24 }
           Column { x: 21; y: 14
             Linha { icone: "󰘚"; nome: "CPU"; dados: root.hCpu; grau: root.tCpu }
-            Linha { icone: "󰢮"; nome: "GPU"; dados: root.hGpu; grau: root.tGpu }
+            Linha { visible: root.temGpu; icone: "󰢮"; nome: "GPU"; dados: root.hGpu; grau: root.tGpu }
             Item { width: 1; height: 10 }
             Row { spacing: 18; readonly property int n: root.jogos >= 0 ? 3 : 2; readonly property real l: (378 - 18 * (n - 1)) / n
               Medidor { width: parent.l; nome: "Memória"; frac: root.mem; cheio: 90 } Medidor { width: parent.l; nome: "Disco"; frac: root.disco; cheio: 85 }

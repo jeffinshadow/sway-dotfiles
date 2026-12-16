@@ -1,0 +1,148 @@
+{
+ "$schema": "/etc/xdg/swaync/configSchema.json",
+ "positionX": "right",
+ "positionY": "top",
+ "layer": "overlay",
+ "control-center-layer": "top",
+ "layer-shell": true,
+ "cssPriority": "user",
+ "control-center-margin-top": 0,
+ "control-center-margin-right": 24,
+ "control-center-margin-bottom": 24,
+ "control-center-width": 380,
+ "control-center-height": -1,
+ "fit-to-screen": false,
+ "notification-window-width": 468,
+ "notification-icon-size": 44,
+ "notification-body-image-height": 120,
+ "notification-body-image-width": 200,
+ "notification-inline-replies": true,
+ "timeout": 6,
+ "timeout-low": 4,
+ "timeout-critical": 0,
+ "keyboard-shortcuts": true,
+ "notification-grouping": false,
+ "image-visibility": "when-available",
+ "transition-time": 200,
+ "hide-on-clear": false,
+ "hide-on-action": true,
+ "text-empty": "Sem notificações",
+ "widgets": [
+  "label#titulo",
+  "buttons-grid#acoes",
+  "buttons-grid#botoes",
+  "slider#volume",
+  "slider#mic",
+  "slider#brilho",
+  "mpris",
+  "title",
+  "notifications"
+ ],
+ "widget-config": {
+  "label#titulo": {
+   "text": "Painel",
+   "max-lines": 1
+  },
+  "buttons-grid#acoes": {
+   "buttons-per-row": 1,
+   "actions": [
+    {
+     "label": " ",
+     "command": "~/.config/sway/scripts/painel.sh captura"
+    }
+   ]
+  },
+  "buttons-grid#botoes": {
+   "buttons-per-row": 2,
+   "actions": [
+    {
+     "label": "Wi-Fi",
+     "type": "toggle",
+     "update-command": "~/.config/sway/scripts/painel.sh wifi estado",
+     "command": "~/.config/sway/scripts/painel.sh wifi"
+    },
+    {
+     "label": "Bluetooth",
+     "type": "toggle",
+     "update-command": "~/.config/sway/scripts/painel.sh bluetooth estado",
+     "command": "~/.config/sway/scripts/painel.sh bluetooth"
+    },
+    {
+     "label": "Cafeína",
+     "type": "toggle",
+     "update-command": "~/.config/sway/scripts/painel.sh cafeina estado",
+     "command": "~/.config/sway/scripts/painel.sh cafeina"
+    },
+    {
+     "label": "Luz noturna",
+     "type": "toggle",
+     "update-command": "~/.config/sway/scripts/painel.sh luz estado",
+     "command": "~/.config/sway/scripts/painel.sh luz"
+    },
+    {
+     "label": "Não perturbe",
+     "type": "toggle",
+     "update-command": "~/.config/sway/scripts/painel.sh dnd estado",
+     "command": "~/.config/sway/scripts/painel.sh dnd"
+    },
+    {
+     "label": "Espelhar",
+     "type": "toggle",
+     "update-command": "~/.config/sway/scripts/painel.sh espelhar estado",
+     "command": "~/.config/sway/scripts/painel.sh espelhar"
+    }
+   ]
+  },
+  "slider#volume": {
+   "label": "󰕾",
+   "min": 0,
+   "max": 100,
+   "max_limit": 100,
+   "cmd_getter": "~/.config/sway/scripts/painel.sh volume",
+   "cmd_setter": "~/.config/sway/scripts/painel.sh volume $value"
+  },
+  "slider#mic": {
+   "label": "󰍬",
+   "min": 0,
+   "max": 100,
+   "max_limit": 100,
+   "cmd_getter": "~/.config/sway/scripts/painel.sh mic",
+   "cmd_setter": "~/.config/sway/scripts/painel.sh mic $value"
+  },
+  "slider#brilho": {
+   "label": "󰃟",
+   "min": 0,
+   "max": 100,
+   "max_limit": 100,
+   "cmd_getter": "~/.config/sway/scripts/painel.sh brilho",
+   "cmd_setter": "~/.config/sway/scripts/painel.sh brilho $value",
+   "min_limit": 5
+  },
+  "mpris": {
+   "show-album-art": "always",
+   "autohide": true,
+   "loop-carousel": false,
+   "blacklist": [
+    "playerctld",
+    "kdeconnect"
+   ]
+  },
+  "title": {
+   "text": "Notificações",
+   "clear-all-button": true,
+   "button-text": "Limpar"
+  },
+  "notifications": {
+   "vexpand": false
+  }
+ },
+ "relative-timestamps": true,
+ "notification-window-preferred-output": "eDP-1",
+ "script-fail-notify": true,
+ "notification-visibility": {
+  "brilho-e-volume-sem-historico": {
+   "state": "transient",
+   "app-name": "^(brilho|dnd|floating)$"
+  }
+ }
+}

@@ -1,1 +1,6 @@
-# Ajustes do ghostty por máquina. Fonte: 11, do config geral (igual nas duas)
+# Ajustes do ghostty por máquina (lido depois do config geral: o que está aqui vale). Fonte: 11, do config geral
+# Vidro (o desfoque é do SwayFX)
+background = #0E0E12
+background-opacity = 0.55
+window-padding-x = 20
+window-padding-y = 16

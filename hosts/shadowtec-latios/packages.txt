@@ -5,3 +5,5 @@ brightnessctl
 # Office e acesso remoto (padrões no mimeapps.list); a giratina não usa
 libreoffice-fresh libreoffice-fresh-pt-br
 remmina freerdp
+# Visual: widgets da área de trabalho e tela de bloqueio (o SwayFX vem do AUR: aur.txt)
+quickshell hyprlock

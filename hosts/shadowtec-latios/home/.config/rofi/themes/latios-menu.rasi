@@ -1,0 +1,97 @@
+/* Menu de aplicativos (Super+d): abas e duas colunas */
+
+configuration {
+  modi: "drun,window,filebrowser,run";
+  show-icons: true;
+  icon-theme: "Papirus-Dark";
+  font: "Google Sans Medium 12";
+  drun-display-format: "{name}  <span size='small' weight='normal' alpha='70%'>{generic}</span>";
+  display-drun: "󰀻  Aplicativos";
+  display-window: "󰖲  Janelas";
+  display-filebrowser: "󰈔  Arquivos";
+  display-run: "󰆍  Comandos";
+  kb-mode-next: "Tab";
+  kb-element-next: "";
+  kb-row-tab: "";
+}
+* { background-color: transparent; text-color: #F0EDEE; spacing: 0; }
+window { location: center; width: 640px; background-color: #0E0E12CC; border: 1px; border-color: #FFFFFF1A; border-radius: 20px; padding: 18px; }
+mainbox { children: [ inputbar, mode-switcher, listview, box-dicas ]; spacing: 12px; }
+inputbar { children: [ textbox-lupa, entry, num-filtered-rows ]; background-color: #FFFFFF16; border-radius: 23px; padding: 0 18px; spacing: 12px; }
+textbox-lupa {
+  expand: false;
+  content: "󰍉";
+  text-color: #8AB8F0;
+  font: "Symbols Nerd Font 13.5";
+  vertical-align: 0.5;
+}
+entry {
+  placeholder: "Buscar aplicativos";
+  placeholder-color: #B4B2B5;
+  cursor-color: #8AB8F0;
+  padding: 12px 0;
+  vertical-align: 0.5;
+}
+num-filtered-rows {
+  expand: false;
+  text-color: #B4B2B5;
+  font: "Google Sans 10.5";
+  vertical-align: 0.5;
+}
+textbox-conta {
+  expand: false;
+  content: "aplicativos";
+  margin: 0 0 0 -8px;
+  text-color: #B4B2B5;
+  font: "Google Sans 10.5";
+  vertical-align: 0.5;
+}
+mode-switcher { spacing: 2px; }
+button {
+  padding: 8px 14px;
+  border-radius: 17px;
+  text-color: #C6C4C6;
+  font: "Google Sans Medium 10.5";
+  expand: false;
+}
+button selected { background-color: #183A61; text-color: #D6E6FA; border-radius: 12px; }
+listview { border: 0; columns: 2; lines: 7; flow: vertical; spacing: 2px; scrollbar: false; fixed-height: true; }
+element { padding: 9px 12px; border-radius: 12px; spacing: 12px; }
+element normal.normal, element alternate.normal, element normal.active, element alternate.active { background-color: transparent; text-color: #F0EDEE; }
+element normal.urgent, element alternate.urgent { background-color: transparent; text-color: #F28B82; }
+element selected.normal, element selected.active, element selected.urgent { background-color: #5294E2; text-color: #0B0D10; }
+element-icon { size: 26px; vertical-align: 0.5; }
+element-text { vertical-align: 0.5; text-color: inherit; }
+box-dicas { orientation: horizontal; children: [ textbox-k1, textbox-t1, textbox-k2, textbox-t2, textbox-k3, textbox-t3 ]; spacing: 8px; expand: false; }
+textbox-k1, textbox-k2, textbox-k3 {
+  expand: false;
+  background-color: #FFFFFF16;
+  border-radius: 8px;
+  padding: 3px 8px;
+  text-color: #C6C4C6;
+  font: "Google Sans Code Medium 10.5";
+}
+textbox-t1, textbox-t2, textbox-t3 {
+  expand: false;
+  padding: 4px 16px 4px 0;
+  text-color: #B4B2B5;
+  font: "Google Sans 10.5";
+}
+textbox-k1 {
+  content: "Enter";
+}
+textbox-k2 {
+  content: "Tab";
+}
+textbox-k3 {
+  content: "Esc";
+}
+textbox-t1 {
+  content: "abrir";
+}
+textbox-t2 {
+  content: "próxima aba";
+}
+textbox-t3 {
+  content: "fechar";
+}

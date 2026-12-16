@@ -8,7 +8,7 @@ Servem pra qualquer máquina. O que muda entre elas fica em `hosts/<hostname>/`.
 
 | Máquina | Perfil |
 |---|---|
-| `shadowtec-latios` | Latitude 7280: escala 1.0 com texto 1.1× (igual à giratina), waybar maior, kanshi, tampa, suspensão |
+| `shadowtec-latios` | Visual próprio em SwayFX (azul). Latitude 7280: escala 1.0 com texto 1.1× (igual à giratina), waybar maior, kanshi, tampa, suspensão |
 | `shadowtec-giratina` | Visual próprio em SwayFX (vermelho, ver "Visual por máquina"). Desktop/servidor 24/7: monitor 32" 1440p a 144 Hz (atrás de um KVM), subpixel RGB, ghostty 10, sem suspensão, mouse flat |
 | qualquer outra | `hosts/default` |
 
@@ -50,15 +50,21 @@ Rodar de novo é seguro.
 ## Visual por máquina
 
 `hosts/<máquina>/home/` espelha o `$HOME` e vence `home/`: o arquivo de lá entra no lugar do geral só
-naquela máquina. `hosts/<máquina>/tema/` vira `~/.config/shadow-tema`. Hoje só a giratina usa:
+naquela máquina. `hosts/<máquina>/tema/` vira `~/.config/shadow-tema`. Usam as duas: giratina em
+vermelho, latios em azul.
 
 - `tema/sway.conf`: cores, bordas, espaços e atalhos; `tema/fx-1.conf`: cantos, vidro e sombra. O
   `qual-sway.sh` só carrega os efeitos se quem roda é o SwayFX (com o Sway comum fica `fx-0.conf`).
-- `tema/widgets/`: Quickshell (ilha, logo, monitor em pé); as cores ficam no `Tema.qml`.
-- `tema/icones/`: gerados por `tools/tema-icones.py <destino> <cor-off> <cor-on>`.
+- `tema/widgets/`: Quickshell (ilha, logo, monitor em pé). O `shell.qml` e os `tema/scripts/` são os da giratina
+  (na latios são links relativos); por máquina mudam só `Tema.qml` (cor) e `maquina.env` (posição da logo, ritmo).
+- `tema/icones/`: gerados por `tools/tema-icones.py <destino> <cor-off> <cor-on> [nomes]`.
 - `home/.config/`: waybar, swaync, rofi, starship e hyprlock.
 - Bloqueio: `scripts/bloquear.sh` usa o hyprlock onde há config dele; se cair, o swaylock assume.
   Emergência: Ctrl+Alt+F2, entrar e `pkill -x hyprlock`.
+- Latios: o painel tem Wi-Fi, Bluetooth e espelhar no lugar de jogo, TV e FreeSync; o brilho é o da tela interna; o
+  bloqueio vale em qualquer monitor (tampa fechada, projetor). No Arch puro o `swayfx` vem do AUR (`aur.txt`):
+  depois do `git pull`, rodar `./install.sh --packages` (sem `--yes`), aceitar a troca do sway e entrar de novo na
+  sessão. Antes disso tudo funciona no Sway comum, sem vidro nem widgets.
 - Voltar ao Sway comum: `sudo pacman -S sway` e entrar de novo na sessão.
 
 ## Paleta
