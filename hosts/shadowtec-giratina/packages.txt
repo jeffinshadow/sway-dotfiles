@@ -3,5 +3,5 @@
 restic rclone avahi
 # Visual: SwayFX no lugar do sway, widgets da área de trabalho e tela de bloqueio
 swayfx quickshell hyprlock
-# Brilho dos monitores por DDC/CI e escalonadores sched_ext (teste: apps/bench-sched)
-ddcutil scx-scheds scx-tools
+# Brilho dos monitores por DDC/CI
+ddcutil

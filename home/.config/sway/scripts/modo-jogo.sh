@@ -5,9 +5,7 @@
 #  - fecha o LLM local se estiver rodando (a VRAM e a RAM são dos jogos; o LLM só roda quando
 #    chamado explicitamente e fora do jogo);
 # Saíram em 15/12/2026, por custarem desempenho: o replay de 60 s (gravava a tela o jogo inteiro e
-# nunca foi usado) e o escalonador LAVD. No Cyberpunk (apps/bench-sched, 1 rodada de cada) o LAVD deu
-# 58,6 FPS de média contra 71,7 do EEVDF do kernel; só compensa com build pesado rodando junto, e aí
-# dá pra ligar na mão: scxctl start --sched lavd --mode gaming (scxctl stop desliga).
+# nunca foi usado) e o escalonador LAVD (no Cyberpunk, 58,6 FPS de média contra 71,7 do EEVDF do kernel).
 # Super+g alterna na mão. O modo-jogo-auto.sh liga sozinho quando abre um jogo do
 # Steam e desliga quando o último fecha (só se foi ele quem ligou).
 set -euo pipefail
