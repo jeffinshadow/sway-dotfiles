@@ -1,0 +1,7 @@
+[Unit]
+Description=Ajuste da GPU (RX 9050: memória 1250 MHz, -50 mV)
+ConditionPathExists=/sys/bus/pci/devices/0000:09:00.0/pp_od_clk_voltage
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/gpu-ajuste.sh
