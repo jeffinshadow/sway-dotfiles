@@ -4,7 +4,7 @@
   "name": "principal",
   "layer": "top",
   "position": "top",
-  "height": 64,
+  "height": 48,
   "output": [
    "!HDMI-A-1",
    "*"
@@ -150,7 +150,7 @@
   "name": "empe",
   "layer": "top",
   "position": "top",
-  "height": 64,
+  "height": 48,
   "output": [
    "HDMI-A-1"
   ],

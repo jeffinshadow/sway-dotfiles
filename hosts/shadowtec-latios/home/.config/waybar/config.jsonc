@@ -3,7 +3,7 @@
 {
  "layer": "top",
  "position": "top",
- "height": 64,
+ "height": 48,
  "spacing": 0,
  "modules-left": [
   "image#logo",
