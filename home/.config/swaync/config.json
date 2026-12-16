@@ -88,12 +88,6 @@
           "command": "~/.config/sway/scripts/painel.sh freesync"
         },
         {
-          "label": "󰑋\nReplay",
-          "type": "toggle",
-          "update-command": "~/.config/sway/scripts/painel.sh replay estado",
-          "command": "~/.config/sway/scripts/painel.sh replay"
-        },
-        {
           "label": "󰂰\nJBL",
           "type": "toggle",
           "update-command": "~/.config/sway/scripts/painel.sh jbl estado",
@@ -108,10 +102,6 @@
         {
           "label": "󱚣\nAgente local",
           "command": "~/.config/sway/scripts/painel.sh agente"
-        },
-        {
-          "label": "󰄀\nSalvar replay",
-          "command": "~/.config/sway/scripts/painel.sh salvar-replay"
         },
         {
           "label": "󰹑\nCaptura",

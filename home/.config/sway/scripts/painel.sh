@@ -2,7 +2,7 @@
 # painel.sh <item> [estado|valor] — ponte entre o painel rápido do SwayNC e os scripts do desktop.
 #   painel.sh <toggle> estado   imprime true/false (update-command: roda a cada abertura do painel)
 #   painel.sh <toggle>          aplica o novo estado que o SwayNC passa em $SWAYNC_TOGGLE_STATE
-#   painel.sh <botão>           ação simples (agente, salvar-replay, captura)
+#   painel.sh <botão>           ação simples (agente, captura)
 #   painel.sh mic|brilho [N]    slider: sem N imprime o valor 0-100; com N define
 # Tudo num script só porque o SwayNC monta "/bin/sh -c \"<cmd>\"": aspas no config.json quebram.
 set -uo pipefail
@@ -35,7 +35,6 @@ if [[ "$arg" == estado ]]; then
         cafeina)  tf test -e "$run/idle-pausa/cafeina" ;;
         luz)      tf pgrep -x gammastep ;;
         freesync) "$s/freesync.sh" DP-1 estado ;;
-        replay)   tf pgrep -f "gpu-screen-recorder .*-r 60" ;;
         jbl)      tf sh -c "bluetoothctl info $JBL | grep -q 'Connected: yes'" ;;
         chat)     tf sh -c "curl -sf -m 0.3 http://127.0.0.1:8080/health" ;;
     esac
@@ -50,11 +49,9 @@ case "$item" in
               pkill -RTMIN+11 waybar ;;
     luz)      if liga; then setsid -f gammastep >/dev/null 2>&1; else pkill -x gammastep; fi ;;
     freesync) liga && a=on || a=off; "$s/freesync.sh" DP-1 "$a" ;;
-    replay)   liga && a=iniciar || a=parar; "$s/replay.sh" "$a" ;;
     jbl)      if liga; then bluetoothctl connect "$JBL"; else bluetoothctl disconnect "$JBL"; fi >/dev/null ;;
     chat)     if liga; then fecha; setsid -f "$llm" abrir; else "$llm" parar; fi ;;
     agente)   fecha; cd "$HOME/Claudio" && setsid -f "$HOME/.dotfiles/apps/llm/ia.sh" >/dev/null 2>&1 ;;
-    salvar-replay) fecha; "$s/replay.sh" salvar ;;
     captura)  fecha; sleep 0.3; "$s/screenshot.sh" area ;;
     mic)
         if [[ -z "$arg" ]]; then

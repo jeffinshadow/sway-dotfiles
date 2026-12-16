@@ -11,7 +11,7 @@ Repositório: ~/.dotfiles (GitHub jeffinshadow/sway-dotfiles). ~/.config/* são 
   - 00-vars.conf (variáveis, $mod), 10-appearance.conf (cores, bar {} que sobe a waybar),
     20-input.conf, 30-binds.conf (atalhos), 40-rules.conf (regras de janela), 50-autostart.conf
   - Por máquina: ~/.dotfiles/hosts/shadowtec-giratina/sway.conf (ligado como config.d/90-host.conf)
-- Scripts: ~/.dotfiles/home/.config/sway/scripts/ (modo-tv.sh, modo-jogo.sh, brilho.sh, replay.sh...)
+- Scripts: ~/.dotfiles/home/.config/sway/scripts/ (modo-tv.sh, modo-jogo.sh, brilho.sh...)
 - Waybar: ~/.dotfiles/home/.config/waybar/{config.jsonc,style.css}; cores do host em hosts/shadowtec-giratina/waybar.css
 - Monitores: DP-1 (LG 32" 2560x1440 165 Hz, principal) e HDMI-A-1 (24" vertical).
 
