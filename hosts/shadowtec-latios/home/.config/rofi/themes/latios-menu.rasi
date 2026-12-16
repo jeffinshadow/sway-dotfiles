@@ -4,7 +4,7 @@ configuration {
   modi: "drun,window,filebrowser,run";
   show-icons: true;
   icon-theme: "Papirus-Dark";
-  font: "Google Sans Medium 12";
+  font: "Google Sans Medium 13.5";
   drun-display-format: "{name}  <span size='small' weight='normal' alpha='70%'>{generic}</span>";
   display-drun: "󰀻  Aplicativos";
   display-window: "󰖲  Janelas";
@@ -15,14 +15,14 @@ configuration {
   kb-row-tab: "";
 }
 * { background-color: transparent; text-color: #F0EDEE; spacing: 0; }
-window { location: center; width: 640px; background-color: #0E0E12CC; border: 1px; border-color: #FFFFFF1A; border-radius: 20px; padding: 18px; }
+window { location: center; width: 720px; background-color: #0E0E12CC; border: 1px; border-color: #FFFFFF1A; border-radius: 20px; padding: 18px; }
 mainbox { children: [ inputbar, mode-switcher, listview, box-dicas ]; spacing: 12px; }
 inputbar { children: [ textbox-lupa, entry, num-filtered-rows ]; background-color: #FFFFFF16; border-radius: 23px; padding: 0 18px; spacing: 12px; }
 textbox-lupa {
   expand: false;
   content: "󰍉";
   text-color: #8AB8F0;
-  font: "Symbols Nerd Font 13.5";
+  font: "Symbols Nerd Font 15";
   vertical-align: 0.5;
 }
 entry {
@@ -35,7 +35,7 @@ entry {
 num-filtered-rows {
   expand: false;
   text-color: #B4B2B5;
-  font: "Google Sans 10.5";
+  font: "Google Sans 12";
   vertical-align: 0.5;
 }
 textbox-conta {
@@ -43,7 +43,7 @@ textbox-conta {
   content: "aplicativos";
   margin: 0 0 0 -8px;
   text-color: #B4B2B5;
-  font: "Google Sans 10.5";
+  font: "Google Sans 12";
   vertical-align: 0.5;
 }
 mode-switcher { spacing: 2px; }
@@ -51,7 +51,7 @@ button {
   padding: 8px 14px;
   border-radius: 17px;
   text-color: #C6C4C6;
-  font: "Google Sans Medium 10.5";
+  font: "Google Sans Medium 12";
   expand: false;
 }
 button selected { background-color: #183A61; text-color: #D6E6FA; border-radius: 12px; }
@@ -69,13 +69,13 @@ textbox-k1, textbox-k2, textbox-k3 {
   border-radius: 8px;
   padding: 3px 8px;
   text-color: #C6C4C6;
-  font: "Google Sans Code Medium 10.5";
+  font: "Google Sans Code Medium 12";
 }
 textbox-t1, textbox-t2, textbox-t3 {
   expand: false;
   padding: 4px 16px 4px 0;
   text-color: #B4B2B5;
-  font: "Google Sans 10.5";
+  font: "Google Sans 12";
 }
 textbox-k1 {
   content: "Enter";

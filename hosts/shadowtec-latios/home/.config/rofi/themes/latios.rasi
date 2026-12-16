@@ -1,6 +1,6 @@
 /* Rofi geral da latios: energia, ações, área de transferência, confirmações, atalhos */
 * { background-color: transparent; text-color: #F0EDEE; spacing: 0; }
-window { location: center; width: 560px; background-color: #0E0E12CC; border: 1px; border-color: #FFFFFF1A; border-radius: 20px; padding: 18px; }
+window { location: center; width: 620px; background-color: #0E0E12CC; border: 1px; border-color: #FFFFFF1A; border-radius: 20px; padding: 18px; }
 mainbox { children: [ inputbar, message, listview ]; spacing: 12px; }
 inputbar { children: [ prompt, entry ]; background-color: #FFFFFF16; border-radius: 23px; padding: 0 18px; spacing: 12px; }
 prompt { text-color: #8AB8F0; vertical-align: 0.5; }

@@ -16,9 +16,10 @@ window.empe #workspaces { margin-left: 18px; }
 #mode, #scratchpad { margin-left: 22px; color: @pl; }
 #custom-rec { margin-left: 22px; color: #FF9F5A; }
 #custom-jogo { margin-left: 22px; font-size: 20px; color: @pl; }
-#wireplumber, #custom-docker, #custom-cafeina, #custom-sino, #custom-sistema, #custom-tunel, #custom-vpn, #clock, #custom-energia { margin-left: 24px; }
+#custom-mic, #wireplumber, #custom-docker, #custom-cafeina, #custom-sino, #custom-sistema, #custom-tunel, #custom-vpn, #clock, #custom-energia { margin-left: 24px; }
 #tray { margin-left: 24px; }
 #custom-cafeina, #custom-sino, #custom-sistema, #custom-tunel { font-size: 20px; }
+#custom-mic { font-size: 20px; color: @pl; }
 #wireplumber.muted { color: #B4B2B5; }
 #custom-docker.aviso, #custom-sistema.warning { color: #F2DA66; }
 #custom-sistema.critical, #custom-tunel.critical { color: #FF9F5A; }

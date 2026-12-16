@@ -23,6 +23,7 @@
    "custom/sistema",
    "custom/tunel",
    "custom/vpn",
+   "custom/mic",
    "wireplumber",
    "custom/docker",
    "custom/cafeina",
@@ -65,13 +66,20 @@
   "custom/sistema": {
    "exec": "~/.config/shadow-tema/scripts/so-problema.sh ~/.config/waybar/scripts/sistema.sh",
    "return-type": "json",
-   "interval": 10,
+   "interval": 30,
    "on-click": "ghostty -e btop"
   },
   "custom/tunel": {
    "exec": "~/.config/shadow-tema/scripts/so-problema.sh ~/.config/waybar/scripts/tunnel.sh",
    "return-type": "json",
    "interval": 30
+  },
+  "custom/mic": {
+   "exec": "~/.config/sway/scripts/microfone.sh barra",
+   "return-type": "json",
+   "interval": 5,
+   "signal": 13,
+   "on-click": "~/.config/sway/scripts/microfone.sh alternar"
   },
   "wireplumber": {
    "format": "<span size='15pt'>{icon}</span>  {volume}%",
@@ -88,7 +96,7 @@
   "custom/docker": {
    "exec": "~/.config/shadow-tema/scripts/docker.sh",
    "return-type": "json",
-   "interval": 10,
+   "interval": 30,
    "on-click": "ghostty -e docker stats",
    "on-click-right": "~/.config/sway/scripts/homolog.sh"
   },
@@ -142,7 +150,7 @@
   "custom/vpn": {
    "exec": "~/.config/waybar/scripts/vpn.sh",
    "return-type": "json",
-   "interval": 5,
+   "interval": 15,
    "on-click": "nm-connection-editor"
   }
  },
@@ -163,6 +171,7 @@
    "sway/scratchpad"
   ],
   "modules-right": [
+   "custom/mic",
    "wireplumber",
    "custom/sino",
    "clock"
@@ -195,13 +204,20 @@
   "custom/sistema": {
    "exec": "~/.config/shadow-tema/scripts/so-problema.sh ~/.config/waybar/scripts/sistema.sh",
    "return-type": "json",
-   "interval": 10,
+   "interval": 30,
    "on-click": "ghostty -e btop"
   },
   "custom/tunel": {
    "exec": "~/.config/shadow-tema/scripts/so-problema.sh ~/.config/waybar/scripts/tunnel.sh",
    "return-type": "json",
    "interval": 30
+  },
+  "custom/mic": {
+   "exec": "~/.config/sway/scripts/microfone.sh barra",
+   "return-type": "json",
+   "interval": 5,
+   "signal": 13,
+   "on-click": "~/.config/sway/scripts/microfone.sh alternar"
   },
   "wireplumber": {
    "format": "<span size='15pt'>{icon}</span>  {volume}%",
@@ -218,7 +234,7 @@
   "custom/docker": {
    "exec": "~/.config/shadow-tema/scripts/docker.sh",
    "return-type": "json",
-   "interval": 10,
+   "interval": 30,
    "on-click": "ghostty -e docker stats",
    "on-click-right": "~/.config/sway/scripts/homolog.sh"
   },
@@ -272,7 +288,7 @@
   "custom/vpn": {
    "exec": "~/.config/waybar/scripts/vpn.sh",
    "return-type": "json",
-   "interval": 5,
+   "interval": 15,
    "on-click": "nm-connection-editor"
   }
  }

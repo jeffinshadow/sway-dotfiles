@@ -6,7 +6,7 @@ configuration {
     parse-known-hosts:   false;
     show-icons:          true;
     icon-theme:          "Papirus-Dark";
-    font:                "Google Sans Medium 12";
+    font:                "Google Sans Medium 13.5";
     terminal:            "ghostty";
     drun-display-format: "{name}";
     display-drun:        "󰀻";

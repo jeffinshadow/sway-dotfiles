@@ -134,7 +134,7 @@ ShellRoot {
       Item { id: cena; anchors.fill: parent; opacity: w.livre ? 1 : 0; Behavior on opacity { NumberAnimation { duration: Tema.transicao; easing.type: Easing.OutCubic } }
 
         // ----- 32": ilha -----
-        Vidro { visible: w.larga; width: 420; height: root.temGpu ? 154 : 116; anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: 24 }
+        Vidro { visible: w.larga; scale: Tema.escala; transformOrigin: Item.Bottom; width: 420; height: root.temGpu ? 154 : 116; anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: 24 }
           Column { x: 21; y: 14
             Linha { icone: "󰘚"; nome: "CPU"; dados: root.hCpu; grau: root.tCpu }
             Linha { visible: root.temGpu; icone: "󰢮"; nome: "GPU"; dados: root.hGpu; grau: root.tGpu }

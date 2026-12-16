@@ -8,5 +8,4 @@ cursor-color = #FF8F97
 selection-background = #7A2230
 window-padding-x = 24
 window-padding-y = 20
-palette = 4=#D4707A
-palette = 12=#FF8F97
+# O azul (4 e 12) fica o geral: em vermelho, pastas, "modified" e erros ficavam da mesma cor

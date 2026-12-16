@@ -14,9 +14,10 @@ window#waybar { background: transparent; color: #F0EDEE; text-shadow: 0 1px 8px 
 #workspaces button.urgent { min-width: 16px; background-color: #F2DA66; }
 #mode, #scratchpad { margin-left: 22px; color: @pl; }
 #custom-rec { margin-left: 22px; color: #F28B82; }
-#wireplumber, #battery, #custom-docker, #custom-cafeina, #custom-sino, #custom-sistema, #custom-vpn, #clock, #custom-energia { margin-left: 24px; }
+#custom-mic, #wireplumber, #battery, #custom-docker, #custom-cafeina, #custom-sino, #custom-sistema, #custom-vpn, #clock, #custom-energia { margin-left: 24px; }
 #tray { margin-left: 24px; }
 #custom-cafeina, #custom-sino, #custom-sistema { font-size: 20px; }
+#custom-mic { font-size: 20px; color: @pl; }
 #wireplumber.muted { color: #B4B2B5; }
 #custom-docker.aviso, #custom-sistema.warning { color: #F2DA66; }
 #battery.warning:not(.charging) { color: #F2DA66; }
@@ -28,4 +29,4 @@ window#waybar { background: transparent; color: #F0EDEE; text-shadow: 0 1px 8px 
 tooltip { background: #1B1B20; border: 1px solid rgba(255,255,255,.12); border-radius: 12px; } tooltip label { font-size: 15px; font-weight: 400; color: #F0EDEE; }
 /* Tela interna de 12,5" (176 PPI): letras ~1.1x maiores; no monitor externo valem as de cima. A classe é o nome da saída. */
 window#waybar.eDP-1 * { font-size: 20px; } window#waybar.eDP-1 #workspaces button label { font-size: 1px; }
-window#waybar.eDP-1 #custom-cafeina, window#waybar.eDP-1 #custom-sino, window#waybar.eDP-1 #custom-sistema { font-size: 22px; } window#waybar.eDP-1 #custom-energia { font-size: 24px; }
+window#waybar.eDP-1 #custom-mic, window#waybar.eDP-1 #custom-cafeina, window#waybar.eDP-1 #custom-sino, window#waybar.eDP-1 #custom-sistema { font-size: 22px; } window#waybar.eDP-1 #custom-energia { font-size: 24px; }

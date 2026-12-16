@@ -2,6 +2,7 @@ pragma Singleton
 import QtQuick
 QtObject { // cor por máquina: este arquivo é próprio de cada uma
   readonly property int raio: 20 // cantos da ilha e cartões: igual ao corner_radius do fx-1.conf
+  readonly property real escala: 1.15 // 12,5" a 176 PPI: a ilha um pouco maior
   readonly property int transicao: 0 // ms do sumiço com janela aberta; a HD 620 engasga
   // Papel de parede já desfocado, no lugar do nítido enquanto houver janela (em papel/; vazio = não troca)
   readonly property string desfoque: "latios-desfocado.png"

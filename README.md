@@ -96,7 +96,8 @@ claro, em [PALETA-HIBRIDA.md](PALETA-HIBRIDA.md). Resumo do escuro:
 | `Super+q` | Fechar janela |
 | `Super+j k l ç` (ou setas) | Foco · `+Shift` move |
 | `Super+h` / `Super+Shift+v` | Divisão horizontal / vertical |
-| `Super+s` / `w` / `e` | Empilhado / abas / alterna divisão |
+| `Super+e` | Alterna a direção da divisão |
+| `Super+Shift+m` | Microfone mudo (avisa na barra) |
 | `Super+Shift+Espaço` ou `Super+Shift+f` | Flutuante ↔ lado a lado (flutuante abre a 65%×70%, centralizada, com aviso) |
 | `Super+r` | Modo redimensionar (passos de 40px; `Shift` = 10px) |
 | `Super+v` | Histórico da área de transferência (nwg-clipman, como o Win+V) |

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# modo-jogo.sh [alternar|ligar|desligar] — modo jogo:
+# modo-jogo.sh [alternar|ligar|desligar|reaplicar] — modo jogo (reaplicar: depois de um reload do Sway):
 #  - foco NÃO segue o mouse (o cursor que escorrega pro monitor vertical não rouba o jogo);
 #  - não perturbe (alertas críticos continuam aparecendo);
 #  - fecha o LLM local se estiver rodando (a VRAM e a RAM são dos jogos; o LLM só roda quando
@@ -36,6 +36,7 @@ desligar() {
 case "${1:-alternar}" in
     ligar) ligar ;;
     desligar) desligar ;;
+    reaplicar) [[ ! -e "$estado" ]] || swaymsg -q focus_follows_mouse no ;;
     alternar) if [[ -e "$estado" ]]; then desligar; else ligar; fi ;;
-    *) echo "uso: $0 [alternar|ligar|desligar]" >&2; exit 2 ;;
+    *) echo "uso: $0 [alternar|ligar|desligar|reaplicar]" >&2; exit 2 ;;
 esac

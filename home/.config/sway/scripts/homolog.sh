@@ -13,10 +13,12 @@ confirma() {
         -theme-str 'window {width: 400px;} listview {lines: 2;}')
     [[ "$r" == *Sim* ]]
 }
+# Sempre de dentro da pasta: o COMPOSE_FILE do .env (nexus-worklog) é relativo a ela
+compose() { ( cd "$1" && shift && docker compose "$@" ); }
 estado() {   # "rodando 4/4" | "parado (4)" | "sem containers"
     local d="$1" total rod
-    total=$(docker compose --project-directory "$d" ps -a -q 2>/dev/null | grep -c .)
-    rod=$(docker compose --project-directory "$d" ps -q --status running 2>/dev/null | grep -c .)
+    total=$(compose "$d" ps -a -q 2>/dev/null | grep -c .)
+    rod=$(compose "$d" ps -q --status running 2>/dev/null | grep -c .)
     if (( total == 0 )); then echo "sem containers"
     elif (( rod == total )); then echo "rodando $rod/$total"
     elif (( rod == 0 )); then echo "parado ($total)"
@@ -33,12 +35,12 @@ for p in "${projs[@]}"; do
 done
 esc=$(printf '%s' "$linhas" | rofi_menu "Homologação" "" "${#projs[@]}") || exit 0
 proj=$(awk '{print $2}' <<<"$esc"); d="$raiz/$proj"; [[ -d "$d" ]] || exit 0
-dc="docker compose --project-directory '$d'"
+dc="cd '$d' && docker compose"
 
 # 2º nível: ações
 commit=$(git -C "$d" log -1 --format='%h · %cr · %s' 2>/dev/null | cut -c1-70)
-portas=$(docker compose --project-directory "$d" ps --format '{{.Publishers}}' 2>/dev/null \
-    | grep -oE '"PublishedPort":[0-9]+|[0-9.]*:([0-9]+)->' | grep -oE '[0-9]+' | sort -un | grep -v '^0$')
+portas=$(compose "$d" ps --format json 2>/dev/null \
+    | jq -r 'if type=="array" then .[] else . end | .Publishers[]? | .PublishedPort | select(. > 0)' | sort -un)
 ops="󰚰  Atualizar (pull + deploy)
 󰐊  Subir
 󰜉  Reiniciar
@@ -63,7 +65,7 @@ case "$op" in
     *Logs*)      ghostty --title="logs $proj" -e bash -c "$dc logs -f --tail 200" & ;;
     *Status*)    term "status $proj" "$dc ps -a; echo; git -C '$d' log -3 --format='%h %cr %s'" ;;
     *Shell*)
-        mapfile -t svcs < <(docker compose --project-directory "$d" ps --services --status running 2>/dev/null)
+        mapfile -t svcs < <(compose "$d" ps --services --status running 2>/dev/null)
         (( ${#svcs[@]} )) || { notify-send -a homolog "Homologação: $proj" "Nenhum serviço rodando."; exit 0; }
         s=$(printf '%s\n' "${svcs[@]}" | rofi_menu "Shell em" "" "${#svcs[@]}") || exit 0
         ghostty --title="shell $proj/$s" -e bash -c "$dc exec '$s' sh -c 'command -v bash >/dev/null && exec bash || exec sh'" & ;;

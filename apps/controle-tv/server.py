@@ -167,6 +167,14 @@ class H(BaseHTTPRequestHandler):
 
 class Server(ThreadingHTTPServer):
     daemon_threads = True
+    ctx = None
+
+    def finish_request(self, request, client_address):
+        # TLS aqui, na thread da conexão e com prazo: no accept() um aparelho mudo travava todos
+        request.settimeout(10)
+        with self.ctx.wrap_socket(request, server_side=True) as tls:
+            tls.settimeout(90)
+            self.RequestHandlerClass(tls, client_address, self)
 
     def handle_error(self, request, client_address):   # celular que fecha a conexão no meio: ignora
         pass
@@ -176,7 +184,7 @@ def main():
     ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
     ctx.load_cert_chain(CERTS / "server.crt", CERTS / "server.key")
     srv = Server(("0.0.0.0", PORT), H)
-    srv.socket = ctx.wrap_socket(srv.socket, server_side=True)
+    srv.ctx = ctx
     print(f"controle-tv em https://0.0.0.0:{PORT}", flush=True)
     srv.serve_forever()
 

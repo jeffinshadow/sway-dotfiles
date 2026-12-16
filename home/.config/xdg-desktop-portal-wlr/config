@@ -1,0 +1,7 @@
+# Compartilhar tela (Meet, Teams): escolhe um monitor OU uma janela num menu; enquanto compartilha,
+# as notificações ficam caladas (as críticas passam). Vale no próximo login.
+[screencast]
+chooser_type=dmenu
+chooser_cmd=rofi -dmenu -i -p Compartilhar
+exec_before=swaync-client -Ia tela
+exec_after=swaync-client -Ir tela
