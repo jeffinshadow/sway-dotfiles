@@ -11,7 +11,7 @@
 <style>
   :root {
     --bg0: #0C0D0E; --bg: #131314; --c1: #1A1A1C; --c2: #222324; --c3: #2C2C2D;
-    --tx: #E6E3E4; --tx2: #9A989A; --ac: #5294E2; --ac2: #183A61; --ok: #6FCF97; --bad: #E26D5A;
+    --tx: #E6E3E4; --tx2: #9A989A; --ac: #D63B4D; --ac2: #7A2230; --ok: #6FCF97; --bad: #E26D5A;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
   html, body { margin: 0; background: var(--bg0); color: var(--tx); height: 100%; overflow: hidden;
@@ -28,7 +28,7 @@
     padding: 0; cursor: pointer; touch-action: manipulation; transition: background .08s, transform .08s; }
   button:active { background: var(--c3); transform: scale(.96); }
   .power { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; }
-  .power.on { background: var(--ac2); color: #cfe2fa; }
+  .power.on { background: var(--ac2); color: #FFE6E8; }
   .now { font-size: 13px; color: var(--tx2); min-height: 18px; white-space: nowrap; overflow: hidden;
     text-overflow: ellipsis; margin-top: -6px; }
   .apps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -42,7 +42,7 @@
   .lado button span { font-size: 16px; width: 18px; text-align: center; }
   .pad { display: grid; grid-template-columns: repeat(3, 56px); grid-template-rows: repeat(3, 56px); gap: 6px; }
   .pad button { font-size: 20px; border-radius: 16px; }
-  .pad .ok { background: var(--ac2); color: #cfe2fa; font-size: 15px; font-weight: 600; border-radius: 50%; }
+  .pad .ok { background: var(--ac2); color: #FFE6E8; font-size: 15px; font-weight: 600; border-radius: 50%; }
   .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .row button { height: 40px; font-size: 16px; border-radius: 12px; }
   .row button.txt { font-size: 13px; }

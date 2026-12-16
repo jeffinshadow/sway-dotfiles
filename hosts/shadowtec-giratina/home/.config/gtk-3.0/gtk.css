@@ -1,0 +1,47 @@
+/* Shadow Materia — versão da giratina (vermelha); a geral fica em home/.config/gtk-3.0/gtk.css.
+   Erro em laranja, como no resto do tema, pra não confundir com o destaque.
+   Mesmos nomes de cor do libadwaita/adw-gtk3. */
+@define-color accent_color          #FF8F97;
+@define-color accent_bg_color       #D63B4D;
+@define-color accent_fg_color       #FFFFFF;
+
+@define-color destructive_color     #FF9F5A;
+@define-color destructive_bg_color  #FF9F5A;
+@define-color destructive_fg_color  #370303;
+@define-color success_color         #78CA9F;
+@define-color success_bg_color      #78CA9F;
+@define-color success_fg_color      #0B0D10;
+@define-color warning_color         #F2DA66;
+@define-color warning_bg_color      #F2DA66;
+@define-color warning_fg_color      #0B0D10;
+@define-color error_color           #FF9F5A;
+@define-color error_bg_color        #FF9F5A;
+@define-color error_fg_color        #370303;
+
+@define-color window_bg_color       #131314;
+@define-color window_fg_color       #F0EDEE;
+@define-color view_bg_color         #131314;
+@define-color view_fg_color         #F0EDEE;
+@define-color headerbar_bg_color    #131314;
+@define-color headerbar_fg_color    #F0EDEE;
+@define-color headerbar_border_color #F0EDEE;
+@define-color headerbar_backdrop_color #131314;
+@define-color headerbar_shade_color rgba(0, 0, 0, 0.36);
+@define-color sidebar_bg_color      #161718;
+@define-color sidebar_fg_color      #F0EDEE;
+@define-color sidebar_backdrop_color #161718;
+@define-color sidebar_shade_color   rgba(0, 0, 0, 0.36);
+@define-color secondary_sidebar_bg_color #161718;
+@define-color secondary_sidebar_fg_color #F0EDEE;
+@define-color card_bg_color         #1A1A1C;
+@define-color card_fg_color         #F0EDEE;
+@define-color card_shade_color      rgba(0, 0, 0, 0.36);
+@define-color dialog_bg_color       #222324;
+@define-color dialog_fg_color       #F0EDEE;
+@define-color popover_bg_color      #222324;
+@define-color popover_fg_color      #F0EDEE;
+@define-color popover_shade_color   rgba(0, 0, 0, 0.25);
+@define-color thumbnail_bg_color    #1A1A1C;
+@define-color thumbnail_fg_color    #F0EDEE;
+@define-color shade_color           rgba(0, 0, 0, 0.36);
+@define-color scrollbar_outline_color rgba(0, 0, 0, 0.5);

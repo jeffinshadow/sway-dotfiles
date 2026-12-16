@@ -248,8 +248,10 @@ nff=0
 for prof in "$HOME"/.config/mozilla/firefox/*/ "$HOME"/.mozilla/firefox/*/; do
     [[ -f "$prof/prefs.js" ]] || continue
     link "$DOT/apps/firefox/user.js" "${prof%/}/user.js"
-    link "$DOT/apps/firefox/chrome/userChrome.css"  "${prof%/}/chrome/userChrome.css"
-    link "$DOT/apps/firefox/chrome/userContent.css" "${prof%/}/chrome/userContent.css"
+    for css in userChrome.css userContent.css; do   # a versão da máquina, se houver, vence
+        src="$HOSTDIR/firefox/chrome/$css"; [[ -f "$src" ]] || src="$DOT/apps/firefox/chrome/$css"
+        link "$src" "${prof%/}/chrome/$css"
+    done
     nff=$((nff + 1))
 done
 ((nff)) && ok "Firefox: tema shadow-materia em $nff perfil(s)."

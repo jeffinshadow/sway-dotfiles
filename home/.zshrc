@@ -33,9 +33,11 @@ eval "$(starship init zsh)"
 
 # fzf: Ctrl+R busca no histórico, Ctrl+T insere arquivo, Alt+C entra em pasta
 if command -v fzf &>/dev/null; then
+    ACENTO="#5294E2" ACENTO_LT="#8AB8F0" ACENTO_CT="#183A61"
+    [[ -r ~/.config/shadow-tema/cores.sh ]] && . ~/.config/shadow-tema/cores.sh   # cor da máquina
     export FZF_DEFAULT_OPTS="--height=40% --layout=reverse --border=rounded --info=inline \
---color=bg:#131314,bg+:#183A61,fg:#ACABAD,fg+:#F0EDEE,hl:#8AB8F0,hl+:#8AB8F0 \
---color=border:#323235,prompt:#5294E2,pointer:#5294E2,marker:#78CA9F,info:#919093,header:#919093,spinner:#B98EFF"
+--color=bg:#131314,bg+:$ACENTO_CT,fg:#ACABAD,fg+:#F0EDEE,hl:$ACENTO_LT,hl+:$ACENTO_LT \
+--color=border:#323235,prompt:$ACENTO,pointer:$ACENTO,marker:#78CA9F,info:#919093,header:#919093,spinner:#B98EFF"
     source <(fzf --zsh)
 fi
 # zoxide: "z proj" pula pra pasta mais usada que bate; "zi" escolhe no fzf

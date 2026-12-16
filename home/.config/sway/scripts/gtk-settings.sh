@@ -8,7 +8,10 @@ gs() { gsettings set org.gnome.desktop.interface "$@"; }
 
 gs color-scheme        'prefer-dark'
 gs gtk-theme           'adw-gtk3-dark'
-gs icon-theme          'Papirus-Dark'
+# Cor da máquina (shadow-tema/cores.sh): pastas do Papirus e destaque dos apps; sem ela, azul
+[[ -r ~/.config/shadow-tema/cores.sh ]] && . ~/.config/shadow-tema/cores.sh
+gs icon-theme          "$(~/.config/sway/scripts/pastas-cor.sh || echo Papirus-Dark)"
+gs accent-color        "${ACENTO_GTK:-blue}"
 gs cursor-theme        'Bibata-Modern-Ice'
 gs cursor-size         24
 gs font-name           'Google Sans 10'

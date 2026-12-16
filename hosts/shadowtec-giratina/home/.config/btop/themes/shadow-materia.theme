@@ -1,0 +1,60 @@
+# versão da giratina (vermelha); a geral fica em home/.config/btop/themes/shadow-materia.theme
+# Shadow Materia (paleta híbrida M3 — PALETA-HIBRIDA.md) para o btop
+# Ativado pelo install.sh (color_theme = "shadow-materia" no btop.conf)
+
+theme[main_bg]="#131314"
+theme[main_fg]="#F0EDEE"
+theme[title]="#F0EDEE"
+# Teclas de atalho destacadas nos títulos
+theme[hi_fg]="#FF8F97"
+# Linha selecionada na lista de processos
+theme[selected_bg]="#7A2230"
+theme[selected_fg]="#F0EDEE"
+theme[inactive_fg]="#49494B"
+theme[graph_text]="#ACABAD"
+theme[meter_bg]="#2C2C2D"
+theme[proc_misc]="#FF8F97"
+
+# Bordas das caixas
+theme[cpu_box]="#D63B4D"
+theme[mem_box]="#78CA9F"
+theme[net_box]="#B98EFF"
+theme[proc_box]="#62C7E0"
+theme[div_line]="#323235"
+
+# Gradientes (início → meio → fim)
+theme[temp_start]="#78CA9F"
+theme[temp_mid]="#F2DA66"
+theme[temp_end]="#F28B82"
+
+theme[cpu_start]="#FF8F97"
+theme[cpu_mid]="#D63B4D"
+theme[cpu_end]="#FF9F5A"
+
+theme[free_start]="#41946B"
+theme[free_mid]="#78CA9F"
+theme[free_end]="#A0E0BD"
+
+theme[cached_start]="#5C88BD"
+theme[cached_mid]="#8AB8F0"
+theme[cached_end]="#ADD1FE"
+
+theme[available_start]="#998409"
+theme[available_mid]="#F2DA66"
+theme[available_end]="#FFF5C6"
+
+theme[used_start]="#CB6860"
+theme[used_mid]="#F28B82"
+theme[used_end]="#FEAEA6"
+
+theme[download_start]="#9A6FDD"
+theme[download_mid]="#B98EFF"
+theme[download_end]="#CCB2FE"
+
+theme[upload_start]="#2091A9"
+theme[upload_mid]="#62C7E0"
+theme[upload_end]="#92DEF2"
+
+theme[process_start]="#D63B4D"
+theme[process_mid]="#FF8F97"
+theme[process_end]="#FF9F5A"
