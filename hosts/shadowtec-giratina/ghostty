@@ -1,3 +1,12 @@
-# Ajustes do ghostty por máquina
+# Ajustes do ghostty por máquina (lido depois do config geral: o que está aqui vale)
 # 32" 1440p (~92 PPI) com stem darkening: 10 lê bem (o padrão é 11)
 font-size = 10
+# Vidro e vermelho da giratina (o desfoque é do SwayFX)
+background = #0E0E12
+background-opacity = 0.55
+cursor-color = #FF8F97
+selection-background = #7A2230
+window-padding-x = 24
+window-padding-y = 20
+palette = 4=#D4707A
+palette = 12=#FF8F97

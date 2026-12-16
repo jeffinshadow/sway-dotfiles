@@ -59,6 +59,12 @@ case "$item" in
         else
             wpctl set-volume @DEFAULT_AUDIO_SOURCE@ "${arg%.*}%"
         fi ;;
+    volume)
+        if [[ -z "$arg" ]]; then
+            wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{printf "%d", $2*100}'
+        else
+            wpctl set-volume @DEFAULT_AUDIO_SINK@ "${arg%.*}%"
+        fi ;;
     brilho)
         if [[ -z "$arg" ]]; then         # sem quebra de linha: o slider do SwayNC não lê "50\n"
             if [[ ! -s "$run/brilho" && -s "$run/ddc-buses" ]]; then   # 1ª vez: lê o 32" e guarda

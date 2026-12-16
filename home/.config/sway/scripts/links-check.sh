@@ -13,6 +13,8 @@ faltam=()
 while IFS= read -r -d '' f; do
     rel=${f#"$dot/home/"}
     [[ "$(readlink -f "$HOME/$rel" 2>/dev/null)" == "$f" ]] && continue
+    # A máquina tem a versão dela (hosts/<host>/home/): o link aponta pra lá
+    [[ "$(readlink -f "$HOME/$rel" 2>/dev/null)" == "$dot"/hosts/*/home/"$rel" ]] && continue
     # Arquivo que o install.sh gera em vez de ligar (ex.: swaylock/config
     # com as linhas da máquina, porque o swaylock não lê include): não é link.
     [[ -f "$HOME/$rel" && ! -L "$HOME/$rel" ]] \

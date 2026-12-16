@@ -1,0 +1,279 @@
+// Barra da giratina (sem caixinhas). Substitui home/.config/waybar/config.jsonc só nesta máquina.
+[
+ {
+  "name": "principal",
+  "layer": "top",
+  "position": "top",
+  "height": 64,
+  "output": [
+   "!HDMI-A-1",
+   "*"
+  ],
+  "spacing": 0,
+  "modules-left": [
+   "image#logo",
+   "sway/workspaces",
+   "custom/rec",
+   "custom/jogo",
+   "sway/mode",
+   "sway/scratchpad"
+  ],
+  "modules-right": [
+   "tray",
+   "custom/sistema",
+   "custom/tunel",
+   "custom/vpn",
+   "wireplumber",
+   "custom/docker",
+   "custom/cafeina",
+   "custom/sino",
+   "clock#data",
+   "clock",
+   "custom/energia"
+  ],
+  "image#logo": {
+   "path": "/home/shadow/.config/waybar/shadowtec.svg",
+   "size": 32,
+   "on-click": "~/.config/shadow-tema/scripts/menu.sh",
+   "on-click-right": "~/.config/sway/scripts/keybinds.sh",
+   "tooltip": false
+  },
+  "sway/workspaces": {
+   "format": " ",
+   "disable-scroll": false,
+   "persistent-workspaces": {
+    "1": [],
+    "2": [],
+    "3": [],
+    "4": []
+   }
+  },
+  "custom/rec": {
+   "exec": "~/.config/waybar/scripts/rec.sh",
+   "return-type": "json",
+   "interval": 1,
+   "signal": 9,
+   "on-click": "~/.config/sway/scripts/record.sh"
+  },
+  "custom/jogo": {
+   "exec": "~/.config/shadow-tema/scripts/jogo.sh",
+   "return-type": "json",
+   "interval": 5,
+   "signal": 12,
+   "on-click": "~/.config/sway/scripts/modo-jogo.sh"
+  },
+  "custom/sistema": {
+   "exec": "~/.config/shadow-tema/scripts/so-problema.sh ~/.config/waybar/scripts/sistema.sh",
+   "return-type": "json",
+   "interval": 10,
+   "on-click": "ghostty -e btop"
+  },
+  "custom/tunel": {
+   "exec": "~/.config/shadow-tema/scripts/so-problema.sh ~/.config/waybar/scripts/tunnel.sh",
+   "return-type": "json",
+   "interval": 30
+  },
+  "wireplumber": {
+   "format": "<span size='15pt'>{icon}</span>  {volume}%",
+   "format-muted": "<span size='15pt'>󰝟</span>  Mudo",
+   "format-icons": [
+    "󰕿",
+    "󰖀",
+    "󰕾"
+   ],
+   "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+   "scroll-step": 5,
+   "tooltip": false
+  },
+  "custom/docker": {
+   "exec": "~/.config/shadow-tema/scripts/docker.sh",
+   "return-type": "json",
+   "interval": 10,
+   "on-click": "ghostty -e docker stats",
+   "on-click-right": "~/.config/sway/scripts/homolog.sh"
+  },
+  "custom/cafeina": {
+   "exec": "~/.config/sway/scripts/painel.sh cafeina waybar",
+   "return-type": "json",
+   "interval": 30,
+   "signal": 11,
+   "on-click": "~/.config/sway/scripts/painel.sh cafeina alternar"
+  },
+  "custom/sino": {
+   "exec": "~/.config/shadow-tema/scripts/sino.sh",
+   "return-type": "json",
+   "on-click": "swaync-client -t -sw",
+   "on-click-right": "~/.config/sway/scripts/dnd.sh"
+  },
+  "tray": {
+   "icon-size": 20,
+   "spacing": 16
+  },
+  "clock#data": {
+   "format": "{:L%a %d/%m}",
+   "locale": "pt_BR.UTF-8",
+   "tooltip-format": "<tt>{calendar}</tt>",
+   "calendar": {
+    "mode": "month",
+    "format": {
+     "months": "<b>{}</b>",
+     "today": "<span color='#FF8F97'><b><u>{}</u></b></span>"
+    }
+   }
+  },
+  "clock": {
+   "format": "{:%H:%M}",
+   "tooltip": false
+  },
+  "custom/energia": {
+   "format": "󰐥",
+   "tooltip": false,
+   "on-click": "~/.config/sway/scripts/powermenu.sh"
+  },
+  "sway/mode": {
+   "format": "{}",
+   "tooltip": false
+  },
+  "sway/scratchpad": {
+   "format": "󰖲  {count}",
+   "show-empty": false,
+   "tooltip-format": "{app}: {title}"
+  },
+  "custom/vpn": {
+   "exec": "~/.config/waybar/scripts/vpn.sh",
+   "return-type": "json",
+   "interval": 5,
+   "on-click": "nm-connection-editor"
+  }
+ },
+ {
+  "name": "empe",
+  "layer": "top",
+  "position": "top",
+  "height": 64,
+  "output": [
+   "HDMI-A-1"
+  ],
+  "spacing": 0,
+  "modules-left": [
+   "sway/workspaces",
+   "custom/rec",
+   "custom/jogo",
+   "sway/mode",
+   "sway/scratchpad"
+  ],
+  "modules-right": [
+   "wireplumber",
+   "custom/sino",
+   "clock"
+  ],
+  "image#logo": {
+   "path": "/home/shadow/.config/waybar/shadowtec.svg",
+   "size": 32,
+   "on-click": "~/.config/shadow-tema/scripts/menu.sh",
+   "on-click-right": "~/.config/sway/scripts/keybinds.sh",
+   "tooltip": false
+  },
+  "sway/workspaces": {
+   "format": " ",
+   "disable-scroll": false
+  },
+  "custom/rec": {
+   "exec": "~/.config/waybar/scripts/rec.sh",
+   "return-type": "json",
+   "interval": 1,
+   "signal": 9,
+   "on-click": "~/.config/sway/scripts/record.sh"
+  },
+  "custom/jogo": {
+   "exec": "~/.config/shadow-tema/scripts/jogo.sh",
+   "return-type": "json",
+   "interval": 5,
+   "signal": 12,
+   "on-click": "~/.config/sway/scripts/modo-jogo.sh"
+  },
+  "custom/sistema": {
+   "exec": "~/.config/shadow-tema/scripts/so-problema.sh ~/.config/waybar/scripts/sistema.sh",
+   "return-type": "json",
+   "interval": 10,
+   "on-click": "ghostty -e btop"
+  },
+  "custom/tunel": {
+   "exec": "~/.config/shadow-tema/scripts/so-problema.sh ~/.config/waybar/scripts/tunnel.sh",
+   "return-type": "json",
+   "interval": 30
+  },
+  "wireplumber": {
+   "format": "<span size='15pt'>{icon}</span>  {volume}%",
+   "format-muted": "<span size='15pt'>󰝟</span>  Mudo",
+   "format-icons": [
+    "󰕿",
+    "󰖀",
+    "󰕾"
+   ],
+   "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+   "scroll-step": 5,
+   "tooltip": false
+  },
+  "custom/docker": {
+   "exec": "~/.config/shadow-tema/scripts/docker.sh",
+   "return-type": "json",
+   "interval": 10,
+   "on-click": "ghostty -e docker stats",
+   "on-click-right": "~/.config/sway/scripts/homolog.sh"
+  },
+  "custom/cafeina": {
+   "exec": "~/.config/sway/scripts/painel.sh cafeina waybar",
+   "return-type": "json",
+   "interval": 30,
+   "signal": 11,
+   "on-click": "~/.config/sway/scripts/painel.sh cafeina alternar"
+  },
+  "custom/sino": {
+   "exec": "~/.config/shadow-tema/scripts/sino.sh",
+   "return-type": "json",
+   "on-click": "swaync-client -t -sw",
+   "on-click-right": "~/.config/sway/scripts/dnd.sh"
+  },
+  "tray": {
+   "icon-size": 20,
+   "spacing": 16
+  },
+  "clock#data": {
+   "format": "{:L%a %d/%m}",
+   "locale": "pt_BR.UTF-8",
+   "tooltip-format": "<tt>{calendar}</tt>",
+   "calendar": {
+    "mode": "month",
+    "format": {
+     "months": "<b>{}</b>",
+     "today": "<span color='#FF8F97'><b><u>{}</u></b></span>"
+    }
+   }
+  },
+  "clock": {
+   "format": "{:%H:%M}",
+   "tooltip": false
+  },
+  "custom/energia": {
+   "format": "󰐥",
+   "tooltip": false,
+   "on-click": "~/.config/sway/scripts/powermenu.sh"
+  },
+  "sway/mode": {
+   "format": "{}",
+   "tooltip": false
+  },
+  "sway/scratchpad": {
+   "format": "󰖲  {count}",
+   "show-empty": false,
+   "tooltip-format": "{app}: {title}"
+  },
+  "custom/vpn": {
+   "exec": "~/.config/waybar/scripts/vpn.sh",
+   "return-type": "json",
+   "interval": 5,
+   "on-click": "nm-connection-editor"
+  }
+ }
+]

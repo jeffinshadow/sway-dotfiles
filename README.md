@@ -9,7 +9,7 @@ Servem pra qualquer máquina. O que muda entre elas fica em `hosts/<hostname>/`.
 | Máquina | Perfil |
 |---|---|
 | `shadowtec-latios` | Latitude 7280: escala 1.0 com texto 1.1× (igual à giratina), waybar maior, kanshi, tampa, suspensão |
-| `shadowtec-giratina` | Desktop/servidor 24/7: monitor 32" 1440p a 144 Hz (atrás de um KVM), subpixel RGB, ghostty 10, sem suspensão, mouse flat |
+| `shadowtec-giratina` | Visual próprio em SwayFX (vermelho, ver "Visual por máquina"). Desktop/servidor 24/7: monitor 32" 1440p a 144 Hz (atrás de um KVM), subpixel RGB, ghostty 10, sem suspensão, mouse flat |
 | qualquer outra | `hosts/default` |
 
 ## Instalação
@@ -46,6 +46,20 @@ Rodar de novo é seguro.
 | Shell | zsh + starship + fastfetch |
 | Multiplexador | tmux (abre/reanexa a sessão `main` sozinho em todo SSH) |
 | Temas de apps | Paleta Shadow Materia também no btop, vim (`colorscheme shadow-materia`), GNOME Text Editor, foot, Vesktop/Discord, fzf e tmux. Firefox (`apps/firefox`: userChrome/userContent, ligados em cada perfil) e Chromium (extensão de tema via `chromium-flags.conf`) também. LibreOffice, VLC e afins seguem o GTK/qt6ct |
+
+## Visual por máquina
+
+`hosts/<máquina>/home/` espelha o `$HOME` e vence `home/`: o arquivo de lá entra no lugar do geral só
+naquela máquina. `hosts/<máquina>/tema/` vira `~/.config/shadow-tema`. Hoje só a giratina usa:
+
+- `tema/sway.conf`: cores, bordas, espaços e atalhos; `tema/fx-1.conf`: cantos, vidro e sombra. O
+  `qual-sway.sh` só carrega os efeitos se quem roda é o SwayFX (com o Sway comum fica `fx-0.conf`).
+- `tema/widgets/`: Quickshell (ilha, logo, monitor em pé); as cores ficam no `Tema.qml`.
+- `tema/icones/`: gerados por `tools/tema-icones.py <destino> <cor-off> <cor-on>`.
+- `home/.config/`: waybar, swaync, rofi, starship e hyprlock.
+- Bloqueio: `scripts/bloquear.sh` usa o hyprlock onde há config dele; se cair, o swaylock assume.
+  Emergência: Ctrl+Alt+F2, entrar e `pkill -x hyprlock`.
+- Voltar ao Sway comum: `sudo pacman -S sway` e entrar de novo na sessão.
 
 ## Paleta
 

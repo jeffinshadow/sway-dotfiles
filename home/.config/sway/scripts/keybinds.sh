@@ -9,8 +9,11 @@ set -euo pipefail
 export LC_ALL=C.UTF-8   # gawk conta caracteres (não bytes) no alinhamento
 
 conf="$HOME/.config/sway/config.d"
+COR="#5294E2"; COR_LT="#8AB8F0"
+# shellcheck disable=SC1090
+[[ -r ~/.config/shadow-tema/cores.sh ]] && . ~/.config/shadow-tema/cores.sh   # cor da máquina
 
-gawk '
+gawk -v cor="$COR" -v corlt="$COR_LT" '
 function pretty(k) {
     gsub(/\$mod/, "Super", k)
     gsub(/\+/, " + ", k)
@@ -25,7 +28,7 @@ function esc(s) { gsub(/&/, "\\&amp;", s); gsub(/</, "\\&lt;", s); gsub(/>/, "\\
 
 /^[ \t]*#::/ {
     sub(/^[ \t]*#::[ \t]*/, "")
-    printf "<span color=\"#5294E2\"><b>%s</b></span>\n", esc($0)
+    printf "<span color=\"%s\"><b>%s</b></span>\n", cor, esc($0)
     next
 }
 /^[ \t]*#:/ {
@@ -41,7 +44,7 @@ function esc(s) { gsub(/&/, "\\&amp;", s); gsub(/</, "\\&lt;", s); gsub(/>/, "\\
         key = pretty(key)
     }
     pad = 34 - length(key); if (pad < 2) pad = 2
-    printf "   <span font_family=\"monospace\" color=\"#8AB8F0\">%s%*s</span>%s\n", esc(key), pad, "", esc(desc)
+    printf "   <span font_family=\"monospace\" color=\"%s\">%s%*s</span>%s\n", corlt, esc(key), pad, "", esc(desc)
     desc = ""
     next
 }

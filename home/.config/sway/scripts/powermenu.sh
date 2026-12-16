@@ -27,7 +27,7 @@ confirma() {
 
 host=$(cut -d- -f2- /etc/hostname)
 case "$choice" in
-    *Bloquear)  swaylock -f ;;
+    *Bloquear)  ~/.config/sway/scripts/bloquear.sh ;;
     *Suspender) systemctl suspend ;;
     *Sair*)     confirma "Sair do Sway? Os apps abertos serão fechados." "󰍃" "sair" && swaymsg exit ;;
     *Reiniciar) confirma "Reiniciar a $host?" "󰜉" "reiniciar" docker && systemctl reboot ;;

@@ -1,0 +1,22 @@
+/* Rofi geral da giratina: energia, ações, área de transferência, confirmações, atalhos */
+* { background-color: transparent; text-color: #F0EDEE; spacing: 0; }
+window { location: center; width: 560px; background-color: #0E0E12CC; border: 1px; border-color: #FFFFFF1A; border-radius: 20px; padding: 18px; }
+mainbox { children: [ inputbar, message, listview ]; spacing: 12px; }
+inputbar { children: [ prompt, entry ]; background-color: #FFFFFF16; border-radius: 23px; padding: 0 18px; spacing: 12px; }
+prompt { text-color: #FF8F97; vertical-align: 0.5; }
+message { background-color: #FFFFFF16; border-radius: 14px; padding: 10px 14px; }
+textbox { text-color: #F0EDEE; }
+entry {
+  placeholder: "Buscar";
+  placeholder-color: #B4B2B5;
+  cursor-color: #FF8F97;
+  padding: 12px 0;
+  vertical-align: 0.5;
+}
+listview { border: 0; columns: 1; lines: 8; flow: vertical; spacing: 2px; scrollbar: false; fixed-height: true; }
+element { padding: 9px 12px; border-radius: 12px; spacing: 12px; }
+element normal.normal, element alternate.normal, element normal.active, element alternate.active { background-color: transparent; text-color: #F0EDEE; }
+element normal.urgent, element alternate.urgent { background-color: transparent; text-color: #FF9F5A; }
+element selected.normal, element selected.active, element selected.urgent { background-color: #7A2230; text-color: #FFE6E8; }
+element-icon { size: 26px; vertical-align: 0.5; }
+element-text { vertical-align: 0.5; text-color: inherit; }

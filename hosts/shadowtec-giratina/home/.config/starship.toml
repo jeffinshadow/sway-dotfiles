@@ -1,0 +1,39 @@
+# Prompt em pílula (conceito Expressivo). As cores são do vermelho da giratina; na latios muda só a palette.
+add_newline = true
+palette = "maquina"
+format = "$hostname[](fg:p)$directory[](fg:p)$git_branch$git_status$status$character"
+right_format = "$cmd_duration$time"
+[palettes.maquina]
+p = "#D63B4D"
+sobre = "#FFFFFF"
+claro = "#FF8F97"
+erro = "#FF9F5A"
+cinza = "#919093"
+ambar = "#F2DA66"
+[hostname]
+ssh_only = true
+format = "[$hostname ](fg:claro bold)"
+[directory]
+format = "[$path$read_only](bg:p fg:sobre bold)"
+truncation_length = 3
+truncate_to_repo = false
+truncation_symbol = "…/"
+read_only = " 󰌾"
+[git_branch]
+format = " [$branch](fg:claro)"
+[git_status]
+format = "[ $all_status$ahead_behind](fg:ambar)"
+[status]
+disabled = false
+format = "[ ✘ $status](fg:erro)"
+[character]
+success_symbol = " "
+error_symbol = " "
+format = "$symbol "
+[cmd_duration]
+min_time = 2000
+format = "[󱎫 $duration](fg:ambar) "
+[time]
+disabled = false
+format = "[$time](fg:cinza)"
+time_format = "%H:%M"

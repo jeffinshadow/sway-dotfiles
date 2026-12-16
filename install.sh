@@ -54,6 +54,10 @@ if $DO_PACKAGES; then
     $YES && NOCONFIRM=(--noconfirm)
     log "Instalando pacotes oficiais..."
     mapfile -t PKGS < <(pkglist "$DOT/packages/pacman.txt")
+    # Máquina com SwayFX: ele entra no lugar do sway (os dois conflitam)
+    if pkglist "$DOT/hosts/$HOST/packages.txt" 2>/dev/null | grep -qx swayfx; then
+        mapfile -t PKGS < <(printf '%s\n' "${PKGS[@]}" | grep -vx sway)
+    fi
     # Extras da máquina (hosts/<hostname>/packages.txt), se houver
     if [[ -f "$DOT/hosts/$HOST/packages.txt" ]]; then
         mapfile -t -O "${#PKGS[@]}" PKGS < <(pkglist "$DOT/hosts/$HOST/packages.txt")
@@ -88,6 +92,9 @@ link() {
     ln -s "$src" "$dst"
 }
 
+# hosts/<máquina>/home/ espelha o $HOME e vence home/: a versão da máquina entra no lugar da geral
+PROPRIOS="$DOT/hosts/$HOST/home"
+
 log "Ligando configs em $HOME..."
 count=0
 while IFS= read -r -d '' f; do
@@ -96,9 +103,16 @@ while IFS= read -r -d '' f; do
         *.in) continue ;;          # templates: tratados abaixo
         .config/swaylock/config) continue ;;  # pode ganhar linhas da máquina: abaixo
     esac
+    if [[ -e "$PROPRIOS/$rel" ]]; then continue; fi
     link "$DOT/home/$rel" "$HOME/$rel"
     count=$((count + 1))
 done < <(cd "$DOT/home" && find . \( -type f -o -type l \) -print0)
+if [[ -d "$PROPRIOS" ]]; then
+    while IFS= read -r -d '' f; do
+        link "$PROPRIOS/${f#./}" "$HOME/${f#./}"
+        count=$((count + 1))
+    done < <(cd "$PROPRIOS" && find . -type f -print0)
+fi
 ok "$count arquivos ligados."
 
 # Links órfãos: arquivos que saíram do repo deixam symlinks quebrados
@@ -137,6 +151,12 @@ link "$HOSTDIR/waybar.css" "$HOME/.config/waybar/host.css"
 # Módulos da waybar por máquina (opcional; sem o arquivo vale home/.config/waybar/padrao.jsonc)
 if [[ -f "$HOSTDIR/waybar.jsonc" ]]; then link "$HOSTDIR/waybar.jsonc" "$HOME/.config/waybar/host.jsonc"
 else link "$DOT/hosts/default/waybar.jsonc" "$HOME/.config/waybar/host.jsonc"; fi
+# Tema da máquina (opcional): widgets, ícones, scripts e cores num endereço fixo
+if [[ -d "$HOSTDIR/tema" ]]; then
+    link "$HOSTDIR/tema" "$HOME/.config/shadow-tema"
+elif [[ -L "$HOME/.config/shadow-tema" ]]; then
+    rm "$HOME/.config/shadow-tema"
+fi
 # Ajustes do fastfetch na máquina (opcional; argumentos de linha de comando)
 if [[ -f "$HOSTDIR/fastfetch.args" ]]; then
     link "$HOSTDIR/fastfetch.args" "$HOME/.config/fastfetch/host.args"
@@ -208,6 +228,8 @@ else
     mkdir -p "$(dirname "$btopconf")"
     echo 'color_theme = "shadow-materia"' > "$btopconf"
 fi
+# Terminal com vidro: o btop não pinta o fundo
+[[ -d "$HOSTDIR/tema" ]] && sed -i 's/^theme_background = .*/theme_background = false/' "$btopconf"
 ok "btop: tema shadow-materia."
 
 # Firefox: o nome da pasta do perfil muda por máquina, então liga

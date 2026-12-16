@@ -5,21 +5,22 @@
 # mesmo com a cafeína ligada. A suspensão automática (latios) fica no arquivo do host, à parte.
 set -uo pipefail
 run="${XDG_RUNTIME_DIR:-/tmp}"; dir="$run/idle-pausa"; pid="$run/swayidle.pid"
+trava="$HOME/.config/sway/scripts/bloquear.sh"
 mkdir -p "$dir"
 rodando() { [[ -s "$pid" ]] && kill -0 "$(cat "$pid")" 2>/dev/null; }
 iniciar() {
     [[ -n "$(ls -A "$dir")" ]] && return 0          # algum motivo ainda pausa
     rodando && return 0
-    pgrep -f "^swayidle -w timeout 300 swaylock -f" >/dev/null && return 0
+    pgrep -f "^swayidle -w timeout 300 " >/dev/null && return 0
     setsid swayidle -w \
-        timeout 300 'swaylock -f' \
+        timeout 300 "$trava" \
         timeout 330 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
-        before-sleep 'swaylock -f' >/dev/null 2>&1 &
+        before-sleep "$trava" >/dev/null 2>&1 &
     echo $! > "$pid"
 }
 parar() {
     if rodando; then kill "$(cat "$pid")"
-    else pkill -f "^swayidle -w timeout 300 swaylock -f" ; fi   # um iniciado sem pidfile (sessão antiga)
+    else pkill -f "^swayidle -w timeout 300 " ; fi   # um iniciado sem pidfile (sessão antiga)
     rm -f "$pid"
 }
 case "${1:-}" in

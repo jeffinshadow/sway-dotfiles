@@ -55,6 +55,8 @@ read -r m mu mt < <(awk '/MemTotal/ {t=$2} /MemAvailable/ {a=$2}
 # ---- Resumo no tooltip (pango): ícone, nome, barra e valores ----------
 # Cores do style.css (Shadow Materia)
 AZUL='#8AB8F0'; CINZA='#919093'; TRILHO='#49494B'; AMBAR='#F2DA66'; VERMELHO='#F28B82'
+# shellcheck disable=SC1090
+[[ -r ~/.config/shadow-tema/cores.sh ]] && . ~/.config/shadow-tema/cores.sh && AZUL=$COR_LT   # cor da máquina
 virgula() { echo "${1/./,}"; }
 # rep N TEXTO → TEXTO repetido N vezes
 rep() { local i out=""; for (( i = 0; i < $1; i++ )); do out+=$2; done; printf '%s' "$out"; }

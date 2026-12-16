@@ -1,0 +1,30 @@
+/* Barra sem caixinhas, integrada à cena. Cor só pra estado: @p = ativo/novo, âmbar = aviso, laranja = erro. */
+@define-color p #D63B4D;
+@define-color pl #FF8F97;
+* { font-family: "Google Sans", "Symbols Nerd Font"; font-size: 18px; font-weight: 500; min-height: 0; border: none; border-radius: 0; box-shadow: none; }
+window#waybar { background: transparent; color: #F0EDEE; text-shadow: 0 1px 8px rgba(0,0,0,.7); }
+#image { margin: 0 17px 0 21px; }
+window.empe #workspaces { margin-left: 18px; }
+#workspaces button { min-width: 8px; min-height: 8px; padding: 28px 6px; margin: 0; color: transparent; background-color: rgba(240,237,238,.88); background-clip: content-box;
+  border-radius: 10px / 32px; transition: min-width 200ms ease, background-color 200ms ease; }
+#workspaces button label { font-size: 1px; min-width: 0; padding: 0; margin: 0; }
+#workspaces button.empty, #workspaces button.persistent.empty { background-color: rgba(240,237,238,.42); }
+#workspaces button:hover { background-color: #FFFFFF; }
+#workspaces button.visible { background-color: @pl; }
+#workspaces button.focused { min-width: 36px; background-color: @p; }
+#workspaces button.urgent { min-width: 16px; background-color: #F2DA66; }
+#mode, #scratchpad { margin-left: 22px; color: @pl; }
+#custom-rec { margin-left: 22px; color: #FF9F5A; }
+#custom-jogo { margin-left: 22px; font-size: 20px; color: @pl; }
+#wireplumber, #custom-docker, #custom-cafeina, #custom-sino, #custom-sistema, #custom-tunel, #custom-vpn, #clock, #custom-energia { margin-left: 24px; }
+#tray { margin-left: 24px; }
+#custom-cafeina, #custom-sino, #custom-sistema, #custom-tunel { font-size: 20px; }
+#wireplumber.muted { color: #B4B2B5; }
+#custom-docker.aviso, #custom-sistema.warning { color: #F2DA66; }
+#custom-sistema.critical, #custom-tunel.critical { color: #FF9F5A; }
+#custom-cafeina.desligado { color: rgba(240,237,238,.55); } #custom-cafeina.ligado { color: @pl; }
+#custom-sino.novas { color: @pl; } #custom-sino.quieto { color: #B4B2B5; }
+#clock { font-weight: 700; } #clock.data { font-weight: 400; color: #C6C4C6; }
+#custom-energia { font-size: 22px; margin-right: 24px; }
+window.empe #clock { margin-right: 24px; }
+tooltip { background: #1B1B20; border: 1px solid rgba(255,255,255,.12); border-radius: 12px; } tooltip label { font-size: 15px; font-weight: 400; color: #F0EDEE; }
