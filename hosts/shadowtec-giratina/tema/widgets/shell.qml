@@ -26,7 +26,7 @@ ShellRoot {
   component Ic: Text { font.family: "Symbols Nerd Font"; font.pixelSize: 18; color: Tema.claro }
   component Tx: Text { font.family: "Google Sans"; font.pixelSize: 16; color: Tema.texto }
   component Num: Text { font.family: "Google Sans Display"; font.pixelSize: 20; font.weight: Font.Bold; color: Tema.texto }
-  component Vidro: Rectangle { color: "#8C0E0E12"; border { width: 1; color: "#1AFFFFFF" } radius: 20 }
+  component Vidro: Rectangle { color: "#8C0E0E12"; border { width: 1; color: "#1AFFFFFF" } radius: Tema.raio }
 
   SystemClock { id: relogio; precision: SystemClock.Hours }
 
@@ -147,7 +147,7 @@ ShellRoot {
         Item { visible: !w.larga; anchors.fill: parent
           Vidro { id: cartao; readonly property bool som: root.player !== null; x: 274; width: 532; height: som ? 182 : 62; anchors { bottom: parent.bottom; bottomMargin: 24 }
             Item { visible: cartao.som; anchors.fill: parent
-              ClippingRectangle { x: 20; y: 20; width: 84; height: 84; radius: 16; color: "#4E1620"
+              ClippingRectangle { x: 20; y: 20; width: 84; height: 84; radius: Tema.raio * .8; color: "#4E1620"
                 Ic { anchors.centerIn: parent; text: "󰝚"; font.pixelSize: 36 } Image { anchors.fill: parent; fillMode: Image.PreserveAspectCrop; sourceSize.width: 168; source: root.player?.trackArtUrl ?? "" } }
               Tx { x: 122; y: 24; width: 310; elide: Text.ElideRight; text: root.player?.trackTitle || "Sem título"; font { pixelSize: 18; weight: Font.Medium } }
               Tx { x: 122; y: 47; width: 310; elide: Text.ElideRight; text: root.player?.trackArtist ?? ""; font.pixelSize: 14; color: Tema.texto2 }
@@ -156,7 +156,7 @@ ShellRoot {
                 Shape { width: parent.width; height: 20; preferredRendererType: Shape.CurveRenderer
                   ShapePath { strokeWidth: 3; strokeColor: Tema.p; fillColor: "transparent"; capStyle: ShapePath.RoundCap; PathPolyline { path: Array.from({length: Math.max(2, Math.floor(prog.l / 2))}, (_, i) => Qt.point(2 + i * 2, 10 - 3.4 * Math.sin(i * 2 / 41 * 2 * Math.PI))) } } }
                 Rectangle { x: prog.l + 4; width: 3; height: 20; radius: 2; color: Tema.texto } Rectangle { x: prog.l + 12; y: 9; width: Math.max(0, prog.width - x); height: 3; radius: 2; color: Tema.trilho } }
-              Rectangle { id: tocar; x: 455; y: 34; width: 56; height: 56; radius: 16; color: area.containsMouse ? Qt.lighter(Tema.p, 1.12) : Tema.p
+              Rectangle { id: tocar; x: 455; y: 34; width: 56; height: 56; radius: Tema.raio * .8; color: area.containsMouse ? Qt.lighter(Tema.p, 1.12) : Tema.p
                 Ic { anchors.centerIn: parent; text: root.player?.isPlaying ? "󰏤" : "󰐊"; font.pixelSize: 24; color: Tema.sobre } MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; onClicked: root.player?.togglePlaying() } }
               Rectangle { x: 20; y: 122; width: 492; height: 1; color: "#14FFFFFF" } }
             Item { x: 20; width: 492; height: 24; anchors { bottom: parent.bottom; bottomMargin: 18 }

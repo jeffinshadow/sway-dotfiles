@@ -1,10 +1,10 @@
 /* Painel e notificações — Expressivo, 420 px. Ícones em SVG (icones/): cor e centro por estado. */
 :root { --cc-bg: rgba(14,14,18,.80); --noti-bg: 24,26,32; --noti-bg-alpha: .86; --noti-bg-darker: rgba(255,255,255,.085); --noti-bg-hover: rgba(255,255,255,.13); --noti-bg-focus: rgba(255,255,255,.13);
   --noti-close-bg: rgba(255,255,255,.14); --noti-close-bg-hover: #7A2230; --noti-border-color: rgba(255,255,255,.16); --text-color: #F0EDEE; --text-color-disabled: #B4B2B5; --bg-selected: #D63B4D;
-  --border-radius: 20px; --notification-icon-size: 44px; --font-size-body: 14px; --font-size-summary: 16px; --mpris-album-art-overlay: transparent; --mpris-album-art-icon-size: 0px;
+  --border-radius: 12px; --notification-icon-size: 44px; --font-size-body: 14px; --font-size-summary: 16px; --mpris-album-art-overlay: transparent; --mpris-album-art-icon-size: 0px;
   --p: #D63B4D; --on: #7A2230; --onon: #FFE6E8; --t: #4E1620; --ont: #FFDADD; --pl: #FF8F97; --sl: #B23244; --tr: rgba(255,143,151,.17); --in: rgba(255,255,255,.085); }
 * { font-family: "Google Sans", "Symbols Nerd Font"; }
-.control-center { background: var(--cc-bg); border: 1px solid rgba(255,255,255,.10); border-radius: 20px; padding: 19px; box-shadow: none; }
+.control-center { background: var(--cc-bg); border: 1px solid rgba(255,255,255,.10); border-radius: 12px; padding: 19px; box-shadow: none; }
 .widget { margin: 0; padding: 0; }
 .widget-label { margin: 0 0 0 -6px; border-radius: 0; } .widget-label label { margin: 0; padding: 0 0 0 10px; border-radius: 0; font-size: 24px; font-weight: 700; background: none; min-height: 40px; }
 .widget-buttons-grid { background: none; padding: 0; } .widget-buttons-grid flowbox, .widget-buttons-grid flowboxchild { padding: 0; margin: 0; background: none; }
@@ -31,7 +31,7 @@
 .widget-slider scale { padding: 0; margin: 0; min-height: 36px; } .widget-slider trough { min-height: 24px; border: none; border-radius: 12px; background: var(--tr); }
 .widget-slider highlight { min-height: 24px; border: none; border-radius: 12px 3px 3px 12px; background: var(--sl); }
 .widget-slider slider { min-width: 4px; min-height: 36px; margin: -6px 0; border: none; border-radius: 2px; background: #F0EDEE; box-shadow: 0 0 0 5px #16161A; outline: none; }
-.widget-mpris { background: none; padding: 0; margin: 10px 0 2px 0; } .widget-mpris .widget-mpris-player { margin: 0; padding: 0; min-height: 208px; border-radius: 16px; box-shadow: none; background: var(--t); }
+.widget-mpris { background: none; padding: 0; margin: 10px 0 2px 0; } .widget-mpris .widget-mpris-player { margin: 0; padding: 0; min-height: 208px; border-radius: 10px; box-shadow: none; background: var(--t); }
 .mpris-background { filter: none; } .mpris-overlay { padding: 16px; background: linear-gradient(transparent 22%, rgba(12,13,14,.72) 52%, rgba(12,13,14,.95) 78%); }
 .widget-mpris .mpris-overlay > box:first-child { margin-top: 74px; } .widget-mpris-title { font-size: 18px; font-weight: 500; } .widget-mpris-subtitle { font-size: 14px; color: #C6C4C6; }
 .widget-mpris button { min-height: 44px; min-width: 60px; padding: 0; margin: 0 2px; box-shadow: none; border: none; background: var(--t); color: var(--ont); border-radius: 6px; } .widget-mpris button:hover { background: #65202C; }
@@ -39,9 +39,9 @@
 .widget-mpris button:nth-child(2):nth-last-child(2), .widget-mpris button:nth-child(3):nth-last-child(3) { min-width: 200px; background: var(--p); color: #FFFFFF; border-radius: 12px; }
 .widget-mpris button:nth-child(3):nth-last-child(3) { min-width: 84px; } .widget-mpris button:disabled { opacity: .45; }
 .widget-title { margin: 14px 4px 8px 4px; } .widget-title > label { font-size: 18px; font-weight: 500; } .widget-title > button { background: none; border: none; box-shadow: none; color: var(--pl); font-size: 14px; font-weight: 500; padding: 6px 0 6px 16px; }
-.control-center .notification-row .notification-background { padding: 0 0 8px 0; } .control-center .notification { background: var(--in); border: none; border-radius: 16px; box-shadow: none; }
+.control-center .notification-row .notification-background { padding: 0 0 8px 0; } .control-center .notification { background: var(--in); border: none; border-radius: 10px; box-shadow: none; }
 .control-center-list-placeholder { opacity: 1; color: #B4B2B5; font-size: 15px; padding: 12px 0; } .control-center-list-placeholder image, .control-center-list-placeholder picture, .notifications-placeholder image { -gtk-icon-size: 1px; min-width: 0; min-height: 0; margin: -84px 0 0 0; opacity: 0; }
-.notification { border: 1px solid rgba(255,255,255,.16); border-radius: 20px; box-shadow: none; } .notification-content { padding: 12px 14px; } .notification .summary { font-weight: 500; } .notification .body { color: #C6C4C6; } .notification .time { font-size: 1px; opacity: 0; } /* o SwayNC só escreve "Now" em inglês */
+.notification { border: 1px solid rgba(255,255,255,.16); border-radius: 12px; box-shadow: none; } .notification-content { padding: 12px 14px; } .notification .summary { font-weight: 500; } .notification .body { color: #C6C4C6; } .notification .time { font-size: 1px; opacity: 0; } /* o SwayNC só escreve "Now" em inglês */
 .notification.critical { border: 1px solid #FF9F5A; } .notification.critical .summary { color: #FFC59A; }
 .notification-action { min-height: 36px; margin: 0 2px 10px 2px; border: none; background: var(--t); color: var(--ont); font-size: 14px; font-weight: 500; border-radius: 6px; } .notification-action:hover { background: #65202C; }
 .notification-action:first-child { margin-left: 14px; background: var(--p); color: #FFFFFF; border-radius: 18px 6px 6px 18px; } .notification-action:last-child { margin-right: 14px; border-radius: 6px 18px 18px 6px; } .notification-action:only-child { border-radius: 18px; }

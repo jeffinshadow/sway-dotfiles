@@ -15,7 +15,7 @@ configuration {
   kb-row-tab: "";
 }
 * { background-color: transparent; text-color: #F0EDEE; spacing: 0; }
-window { location: center; width: 640px; background-color: #0E0E12CC; border: 1px; border-color: #FFFFFF1A; border-radius: 20px; padding: 18px; }
+window { location: center; width: 640px; background-color: #0E0E12CC; border: 1px; border-color: #FFFFFF1A; border-radius: 12px; padding: 18px; }
 mainbox { children: [ inputbar, mode-switcher, listview, box-dicas ]; spacing: 12px; }
 inputbar { children: [ textbox-lupa, entry, num-filtered-rows ]; background-color: #FFFFFF16; border-radius: 23px; padding: 0 18px; spacing: 12px; }
 textbox-lupa {
@@ -56,7 +56,7 @@ button {
 }
 button selected { background-color: #4E1620; text-color: #FFDADD; border-radius: 12px; }
 listview { border: 0; columns: 2; lines: 7; flow: vertical; spacing: 2px; scrollbar: false; fixed-height: true; }
-element { padding: 9px 12px; border-radius: 12px; spacing: 12px; }
+element { padding: 9px 12px; border-radius: 8px; spacing: 12px; }
 element normal.normal, element alternate.normal, element normal.active, element alternate.active { background-color: transparent; text-color: #F0EDEE; }
 element normal.urgent, element alternate.urgent { background-color: transparent; text-color: #FF9F5A; }
 element selected.normal, element selected.active, element selected.urgent { background-color: #D63B4D; text-color: #FFFFFF; }
