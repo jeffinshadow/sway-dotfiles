@@ -38,6 +38,7 @@ Rodar de novo é seguro.
 | Notificações, painel rápido / OSD | swaync (Super+,) / swayosd |
 | Bloqueio | swaylock + swayidle |
 | Login | greetd + tuigreet (configurado pelo deploy da máquina). Na giratina, ReGreet gráfico sobre um sway mínimo: `sudo tools/greetd-instalar.sh` aplica `hosts/<host>/greetd/`; host sem essa pasta fica no tuigreet |
+| Ajustes de hardware | `hosts/<host>/{cpu,gpu}/` (na giratina: uncore do Xeon e undervolt da RX 9050): scripts em `/usr/local/bin` e units do sistema. O `install.sh` confere e avisa quando há o que aplicar; quem aplica é `sudo tools/ajustes-instalar.sh` |
 | Tema GTK3 | adw-gtk3-dark + paleta em `gtk-3.0/gtk.css` |
 | Tema GTK4 | libadwaita + paleta em `gtk-4.0/gtk.css` |
 | Tema Qt | qt6ct + Fusion + paleta `ShadowMateria.conf` |

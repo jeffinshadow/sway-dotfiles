@@ -213,6 +213,24 @@ else
 fi
 ok "Perfil de máquina: $(basename "$HOSTDIR")"
 
+# Ajustes de hardware que rodam como root (hosts/<máquina>/{cpu,gpu}: scripts em /usr/local/bin e
+# units do sistema). O install.sh não usa sudo sozinho (roda também pelo gancho do git): só confere
+# e avisa; quem aplica é o tools/ajustes-instalar.sh. Fora do --yes, oferece aplicar na hora.
+if [[ -d "$HOSTDIR/cpu" || -d "$HOSTDIR/gpu" ]]; then
+    ajustes=("$DOT/tools/ajustes-instalar.sh" "$(basename "$HOSTDIR")")
+    if pend="$("$DOT/tools/ajustes-instalar.sh" --checar "$(basename "$HOSTDIR")")"; then
+        ok "Ajustes de hardware (cpu/gpu): em dia."
+    else
+        warn "Ajustes de hardware (cpu/gpu) por aplicar:"
+        sed 's/^/      /' <<<"$pend"
+        if ! $YES && confirm "Aplicar agora (pede a senha do sudo)?"; then
+            sudo "${ajustes[@]}"
+        else
+            warn "Aplique com: sudo ${ajustes[*]}"
+        fi
+    fi
+fi
+
 # ------------------------------------------------------------------
 # Gancho do git: todo 'git pull' que trouxer mudanças roda o install.sh
 # de novo (--yes), então arquivos novos ganham link sozinhos.
