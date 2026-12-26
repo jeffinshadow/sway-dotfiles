@@ -1,0 +1,13 @@
+[Unit]
+Description=Ajuste da CPU (uncore fixo em 2,7 GHz)
+After=systemd-modules-load.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStartPre=-/usr/bin/modprobe intel_uncore_frequency
+ExecStart=/usr/local/bin/cpu-ajuste.sh ligar
+ExecStop=/usr/local/bin/cpu-ajuste.sh desligar
+
+[Install]
+WantedBy=multi-user.target
