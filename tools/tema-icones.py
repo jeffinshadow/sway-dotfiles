@@ -6,7 +6,7 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.boundsPen import BoundsPen
 f=TTFont('/usr/share/fonts/TTF/SymbolsNerdFont-Regular.ttf'); gs=f.getGlyphSet(); cm=f.getBestCmap()
 dest,off,on=sys.argv[1:4]; so=sys.argv[4:]   # nomes opcionais: gera só esses
-I=dict(jogo=0xf0297,tv=0xf0502,cafeina=0xf0176,luz=0xf0594,perturbe=0xf009b,freesync=0xf04c5,fone=0xf00b0,chat=0xf0b79,agente=0xf06a9,wifi=0xf05a9,bluetooth=0xf00af,espelhar=0xf037a)
+I=dict(jogo=0xf0297,tv=0xf0502,cafeina=0xf0176,perturbe=0xf009b,freesync=0xf04c5,fone=0xf00b0,chat=0xf0b79,agente=0xf06a9,wifi=0xf05a9,bluetooth=0xf00af,espelhar=0xf037a)
 for n,c in I.items():
     if so and n not in so: continue
     g=gs[cm[c]]; b=BoundsPen(gs); g.draw(b); x0,y0,x1,y1=b.bounds

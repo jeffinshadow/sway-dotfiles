@@ -76,12 +76,6 @@
           "command": "~/.config/sway/scripts/painel.sh cafeina"
         },
         {
-          "label": "󰖔\nLuz noturna",
-          "type": "toggle",
-          "update-command": "~/.config/sway/scripts/painel.sh luz estado",
-          "command": "~/.config/sway/scripts/painel.sh luz"
-        },
-        {
           "label": "󰍹\nFreeSync",
           "type": "toggle",
           "update-command": "~/.config/sway/scripts/painel.sh freesync estado",

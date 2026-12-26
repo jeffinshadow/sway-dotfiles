@@ -33,7 +33,6 @@ if [[ "$arg" == estado ]]; then
         tv)       tf test -e "$run/modo-tv" ;;
         dnd)      swaync-client -D ;;
         cafeina)  tf test -e "$run/idle-pausa/cafeina" ;;
-        luz)      tf pgrep -x gammastep ;;
         freesync) "$s/freesync.sh" DP-1 estado ;;
         jbl)      tf sh -c "bluetoothctl info $JBL | grep -q 'Connected: yes'" ;;
         wifi)     tf sh -c "nmcli -t radio wifi | grep -q enabled" ;;
@@ -50,7 +49,6 @@ case "$item" in
     dnd)      liga && swaync-client -dn || swaync-client -df ;;
     cafeina)  liga && "$s/idle.sh" pausar cafeina || "$s/idle.sh" retomar cafeina
               pkill -RTMIN+11 waybar ;;
-    luz)      if liga; then setsid -f gammastep >/dev/null 2>&1; else pkill -x gammastep; fi ;;
     freesync) liga && a=on || a=off; "$s/freesync.sh" DP-1 "$a" ;;
     jbl)      if liga; then bluetoothctl connect "$JBL"; else bluetoothctl disconnect "$JBL"; fi >/dev/null ;;
     chat)     if liga; then fecha; setsid -f "$llm" abrir; else "$llm" parar; fi ;;

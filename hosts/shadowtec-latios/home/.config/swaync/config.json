@@ -74,12 +74,6 @@
      "command": "~/.config/sway/scripts/painel.sh cafeina"
     },
     {
-     "label": "Luz noturna",
-     "type": "toggle",
-     "update-command": "~/.config/sway/scripts/painel.sh luz estado",
-     "command": "~/.config/sway/scripts/painel.sh luz"
-    },
-    {
      "label": "Não perturbe",
      "type": "toggle",
      "update-command": "~/.config/sway/scripts/painel.sh dnd estado",

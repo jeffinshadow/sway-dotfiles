@@ -65,7 +65,7 @@ args=(
 # da home, só leitura: programas e configs que ele ajuda a editar (a maioria é link pro ~/.dotfiles)
 for f in .local/bin .gitconfig .zshrc .vimrc .vim \
          .config/{opencode,sway,waybar,rofi,swaync,ghostty,foot,hypr,kanshi,btop,tmux,MangoHud,fastfetch} \
-         .config/{gammastep,fontconfig,gtk-3.0,gtk-4.0,qt6ct,environment.d,shadow-tema,starship.toml}; do
+         .config/{fontconfig,gtk-3.0,gtk-4.0,qt6ct,environment.d,shadow-tema,starship.toml}; do
   [[ -e "$HOME/$f" ]] && args+=(--ro-bind "$HOME/$f" "$HOME/$f")
 done
 if [[ "${IA_DOTFILES:-0}" == 1 ]]; then
